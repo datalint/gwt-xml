@@ -47,6 +47,7 @@
 
         <gwt.maven.plugin>1.3.0</gwt.maven.plugin>
         <flatten.maven.plugin>1.10.0</flatten.maven.plugin>
+        <spotless.maven.plugin>3.12.0</spotless.maven.plugin>
     </properties>
 
     <modules>
@@ -270,6 +271,26 @@
                         </execution>
                     </executions>
                 </plugin>
+
+                <plugin>
+                    <groupId>com.diffplug.spotless</groupId>
+                    <artifactId>spotless-maven-plugin</artifactId>
+                    <version>${spotless.maven.plugin}</version>
+                    <configuration>
+                        <java>
+                            <palantirJavaFormat/>
+                        </java>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>spotless-check</id>
+                            <phase>validate</phase>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
             </plugins>
         </pluginManagement>
 
@@ -277,6 +298,10 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
