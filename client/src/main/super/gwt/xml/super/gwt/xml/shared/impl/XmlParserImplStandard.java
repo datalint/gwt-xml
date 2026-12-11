@@ -64,8 +64,8 @@ class XmlParserImplStandard extends XmlParserImpl {
     }
 
     @Override
-    protected native JavaScriptObject importNodeImpl(JavaScriptObject jsObject, JavaScriptObject importedNode,
-                                                     boolean deep) /*-{
+    protected native JavaScriptObject importNodeImpl(
+            JavaScriptObject jsObject, JavaScriptObject importedNode, boolean deep) /*-{
 		return jsObject.importNode(importedNode, deep);
 	}-*/;
 
@@ -88,8 +88,7 @@ class XmlParserImplStandard extends XmlParserImpl {
 
     @Override
     protected String toStringImpl(NodeImpl node) {
-        if (supportNativeSerializer)
-            return toStringImplNative(node);
+        if (supportNativeSerializer) return toStringImplNative(node);
 
         return XmlUtil.serializeToString(node);
     }

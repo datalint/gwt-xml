@@ -1,24 +1,22 @@
 package gwt.xml.shared;
 
-import com.google.common.collect.Sets;
-import gwt.xml.shared.impl.XmlUtilImpl;
-import gwt.xml.shared.xpath.NormalizeSpace;
-import org.jspecify.annotations.Nullable;
-import org.w3c.dom.*;
-
-import java.util.*;
-
 import static gwt.xml.shared.XPathBuilder.*;
 import static org.w3c.dom.Node.DOCUMENT_POSITION_CONTAINED_BY;
 import static org.w3c.dom.Node.DOCUMENT_POSITION_CONTAINS;
+
+import com.google.common.collect.Sets;
+import gwt.xml.shared.impl.XmlUtilImpl;
+import gwt.xml.shared.xpath.NormalizeSpace;
+import java.util.*;
+import org.jspecify.annotations.Nullable;
+import org.w3c.dom.*;
 
 public class XmlUtil implements ICommon {
     private static final String ROOT_WRAPPER = "root";
 
     private static final XmlUtil instance = new XmlUtil();
 
-    private XmlUtil() {
-    }
+    private XmlUtil() {}
 
     public static Element getFirstElementChild(Node node) {
         NodeList childNodes = node.getChildNodes();
@@ -26,8 +24,7 @@ public class XmlUtil implements ICommon {
         for (int i = 0; i < childNodes.getLength(); i++) {
             Node childNode = childNodes.item(i);
 
-            if (childNode instanceof Element)
-                return (Element) childNode;
+            if (childNode instanceof Element) return (Element) childNode;
         }
 
         return null;
@@ -45,7 +42,8 @@ public class XmlUtil implements ICommon {
          */
         target.normalize();
 
-        String xPath = selfDescendant(join(TEXT, predicate(equal(new NormalizeSpace(), quote(EMPTY))))).build();
+        String xPath = selfDescendant(join(TEXT, predicate(equal(new NormalizeSpace(), quote(EMPTY)))))
+                .build();
         List<Node> nodes = XPath.evaluateNodes(target, xPath);
         for (Node node : nodes) {
             node.getParentNode().removeChild(node);
@@ -61,8 +59,7 @@ public class XmlUtil implements ICommon {
 
         Node reference = node.getOwnerDocument().getDocumentElement();
         while (node != null) {
-            if (node.equals(reference))
-                return level;
+            if (node.equals(reference)) return level;
 
             node = node.getParentNode();
             level++;
@@ -76,16 +73,14 @@ public class XmlUtil implements ICommon {
         appendAncestors(ancestors, descendant, true);
 
         do {
-            if (ancestors.contains(other))
-                return (Element) other;
+            if (ancestors.contains(other)) return (Element) other;
         } while ((other = other.getParentNode()) instanceof Element);
 
         return null;
     }
 
     public static short determineRelation(Node referenceNode, Node other) {
-        if (referenceNode.equals(other))
-            return DOCUMENT_POSITION_CONTAINED_BY;
+        if (referenceNode.equals(other)) return DOCUMENT_POSITION_CONTAINED_BY;
 
         Element closestCommonAncestor = getClosestCommonAncestor(referenceNode, other);
         if (closestCommonAncestor != null) {
@@ -102,22 +97,23 @@ public class XmlUtil implements ICommon {
         appendAncestors(ancestors, descendant, inclusive, null, false);
     }
 
-    public static void appendAncestors(Collection<Node> ancestors, Node descendant, boolean inclusiveD,
-                                       @Nullable Node ancestor, boolean inclusiveA) {
+    public static void appendAncestors(
+            Collection<Node> ancestors,
+            Node descendant,
+            boolean inclusiveD,
+            @Nullable Node ancestor,
+            boolean inclusiveA) {
         if (descendant.equals(ancestor)) {
-            if (inclusiveD || inclusiveA)
-                ancestors.add(descendant);
+            if (inclusiveD || inclusiveA) ancestors.add(descendant);
 
             return;
         }
 
-        if (inclusiveD && descendant instanceof Element)
-            ancestors.add(descendant);
+        if (inclusiveD && descendant instanceof Element) ancestors.add(descendant);
 
         while ((descendant = descendant.getParentNode()) instanceof Element) {
             if (descendant.equals(ancestor)) {
-                if (inclusiveA)
-                    ancestors.add(descendant);
+                if (inclusiveA) ancestors.add(descendant);
 
                 break;
             }
@@ -153,8 +149,7 @@ public class XmlUtil implements ICommon {
     public static String createHtml(String tagName, String className, String childHTML) {
         int size = className == null ? 0 : 2;
 
-        if (childHTML != null)
-            size++;
+        if (childHTML != null) size++;
 
         Object[] childAndOrAttributes = new String[size];
 
@@ -163,8 +158,7 @@ public class XmlUtil implements ICommon {
             childAndOrAttributes[size - 1] = className;
         }
 
-        if (childHTML != null)
-            childAndOrAttributes[0] = childHTML;
+        if (childHTML != null) childAndOrAttributes[0] = childHTML;
 
         return createElement(tagName, childAndOrAttributes).toString();
     }
@@ -182,12 +176,10 @@ public class XmlUtil implements ICommon {
 
     public static String getItem(Element item, String locale) {
         if (!instance.isEmpty(locale)) {
-            if (item.hasAttribute(locale))
-                return item.getAttribute(locale);
+            if (item.hasAttribute(locale)) return item.getAttribute(locale);
 
             int lastIndexOf = locale.lastIndexOf(_UNDERSCORE);
-            if (lastIndexOf > 0)
-                return getItem(item, locale.substring(0, lastIndexOf));
+            if (lastIndexOf > 0) return getItem(item, locale.substring(0, lastIndexOf));
         }
 
         return XPath.evaluateText(item);
@@ -198,8 +190,7 @@ public class XmlUtil implements ICommon {
     }
 
     public static Boolean getBooleanValue(Element element, String attributeName) {
-        if (element == null || !element.hasAttribute(attributeName))
-            return null;
+        if (element == null || !element.hasAttribute(attributeName)) return null;
 
         return Boolean.valueOf(element.getAttribute(attributeName));
     }
@@ -211,8 +202,7 @@ public class XmlUtil implements ICommon {
     public static int getIntValue(Element element, String attributeName, int defaultValue) {
         String attributeValue = element.getAttribute(attributeName);
 
-        if (instance.isEmpty(attributeValue))
-            return defaultValue;
+        if (instance.isEmpty(attributeValue)) return defaultValue;
 
         return Integer.parseInt(attributeValue);
     }
@@ -260,8 +250,9 @@ public class XmlUtil implements ICommon {
     }
 
     public static <T extends Node> List<T> parseAsList(String source) {
-        return instance.isEmpty(source) ? Collections.emptyList() : XPath.evaluateNodes(parseWithRootParent(source),
-                WILDCARD);
+        return instance.isEmpty(source)
+                ? Collections.emptyList()
+                : XPath.evaluateNodes(parseWithRootParent(source), WILDCARD);
     }
 
     public static Element parseWithRootParent(String children, String... parentAttributes) {
@@ -274,8 +265,12 @@ public class XmlUtil implements ICommon {
         sB.append(_LESS_THAN).append(parentTagName);
 
         for (int i = 0; i < parentAttributes.length; i++) {
-            sB.append(_SPACE).append(parentAttributes[i++]).append(_EQUALS).append(_APOSTROPHE).
-                    append(parentAttributes[i]).append(_APOSTROPHE);
+            sB.append(_SPACE)
+                    .append(parentAttributes[i++])
+                    .append(_EQUALS)
+                    .append(_APOSTROPHE)
+                    .append(parentAttributes[i])
+                    .append(_APOSTROPHE);
         }
 
         sB.append(_GREATER_THAN).append(children);
@@ -306,13 +301,11 @@ public class XmlUtil implements ICommon {
      *                           the original parent.
      */
     public static void removePreviousSiblings(Node referenceNode, List<Node> removedNodesHolder) {
-        if (referenceNode == null)
-            return;
+        if (referenceNode == null) return;
 
         Node parentNode = referenceNode.getParentNode();
         do {
-            if (removedNodesHolder != null)
-                removedNodesHolder.add(referenceNode);
+            if (removedNodesHolder != null) removedNodesHolder.add(referenceNode);
 
             Node previous = referenceNode.getPreviousSibling();
             parentNode.removeChild(referenceNode);
@@ -327,8 +320,7 @@ public class XmlUtil implements ICommon {
      *                      nodes be removed from their parent.
      */
     public static void removeNextSiblings(Node referenceNode) {
-        if (referenceNode == null)
-            return;
+        if (referenceNode == null) return;
 
         Node parentNode = referenceNode.getParentNode();
         do {
@@ -350,21 +342,17 @@ public class XmlUtil implements ICommon {
      * @return the result string.
      */
     public static String concatenateSiblings(Node referenceNodeFrom, Node referenceNodeTo) {
-        if (referenceNodeFrom == null && referenceNodeTo == null)
-            return EMPTY;
+        if (referenceNodeFrom == null && referenceNodeTo == null) return EMPTY;
 
         if (referenceNodeFrom == null)
             referenceNodeFrom = referenceNodeTo.getParentNode().getFirstChild();
-        else if (referenceNodeFrom.equals(referenceNodeTo))
-            return EMPTY;
-        else
-            referenceNodeFrom = referenceNodeFrom.getNextSibling();
+        else if (referenceNodeFrom.equals(referenceNodeTo)) return EMPTY;
+        else referenceNodeFrom = referenceNodeFrom.getNextSibling();
 
         StringBuilder sB = new StringBuilder();
 
         while (referenceNodeFrom != null) {
-            if (referenceNodeFrom.equals(referenceNodeTo))
-                break;
+            if (referenceNodeFrom.equals(referenceNodeTo)) break;
 
             sB.append(referenceNodeFrom);
 
@@ -399,8 +387,8 @@ public class XmlUtil implements ICommon {
     }
 
     public static Element appendElementWithText(Element parentElement, String childTagName, String text) {
-        return (Element) parentElement.appendChild(createElementWithText(parentElement.getOwnerDocument(), childTagName,
-                text));
+        return (Element)
+                parentElement.appendChild(createElementWithText(parentElement.getOwnerDocument(), childTagName, text));
     }
 
     public static Element createElementWithText(Document document, String tagName, String text) {
@@ -434,11 +422,11 @@ public class XmlUtil implements ICommon {
      * @return Returns <code>true</code> if the elements are functional equal, <code>false</code> otherwise.
      */
     public static boolean isFunctionalEquals(Element elementOne, Element elementTwo) {
-        if (elementOne == null && elementTwo == null)
-            return true;
-        else if (elementOne == null || elementTwo == null || !Objects.equals(elementOne.getNodeName(),
-                elementTwo.getNodeName()) || !Objects.equals(elementOne.getAttributes(), elementTwo.getAttributes()))
-            return false;
+        if (elementOne == null && elementTwo == null) return true;
+        else if (elementOne == null
+                || elementTwo == null
+                || !Objects.equals(elementOne.getNodeName(), elementTwo.getNodeName())
+                || !Objects.equals(elementOne.getAttributes(), elementTwo.getAttributes())) return false;
 
         NodeList childNodesOne = elementOne.getChildNodes();
         NodeList childNodesTwo = elementTwo.getChildNodes();
@@ -446,20 +434,20 @@ public class XmlUtil implements ICommon {
         int lengthOne = childNodesOne.getLength();
         int lengthTwo = childNodesTwo.getLength();
 
-        if (lengthOne != lengthTwo)
-            return false;
+        if (lengthOne != lengthTwo) return false;
 
         Set<Integer> matchedNodes = new HashSet<>(lengthTwo);
         outer:
         for (int i = 0; i < lengthOne; i++) {
             Node nodeOne = childNodesOne.item(i);
             for (int j = 0; j < lengthTwo; j++) {
-                if (matchedNodes.contains(j))
-                    continue;
+                if (matchedNodes.contains(j)) continue;
 
                 Node nodeTwo = childNodesTwo.item(j);
-                if (nodeOne instanceof Element && nodeTwo instanceof Element && isFunctionalEquals((Element) nodeOne,
-                        (Element) nodeTwo) || nodeOne.isEqualNode(nodeTwo)) {
+                if (nodeOne instanceof Element
+                                && nodeTwo instanceof Element
+                                && isFunctionalEquals((Element) nodeOne, (Element) nodeTwo)
+                        || nodeOne.isEqualNode(nodeTwo)) {
                     matchedNodes.add(j);
                     continue outer;
                 }
@@ -498,10 +486,8 @@ public class XmlUtil implements ICommon {
 
     public static Element copyAttributes(Element src, Element dest, String... attributesName) {
         for (String name : attributesName) {
-            if (src.hasAttribute(name))
-                dest.setAttribute(name, src.getAttribute(name));
-            else
-                dest.removeAttribute(name);
+            if (src.hasAttribute(name)) dest.setAttribute(name, src.getAttribute(name));
+            else dest.removeAttribute(name);
         }
 
         return dest;
@@ -550,8 +536,7 @@ public class XmlUtil implements ICommon {
 
     public static boolean copyAttributeIfUnequal(Element src, Element dest, String attributeName) {
         if (src.hasAttribute(attributeName) && dest.hasAttribute(attributeName)) {
-            if (src.getAttribute(attributeName).equals(dest.getAttribute(attributeName)))
-                return false;
+            if (src.getAttribute(attributeName).equals(dest.getAttribute(attributeName))) return false;
         } else if (dest.hasAttribute(attributeName)) {
             dest.removeAttribute(attributeName);
         }
@@ -562,19 +547,15 @@ public class XmlUtil implements ICommon {
     }
 
     public static void setAttribute(Element src, String name, String value) {
-        if (value == null)
-            src.removeAttribute(name);
-        else
-            src.setAttribute(name, value);
+        if (value == null) src.removeAttribute(name);
+        else src.setAttribute(name, value);
     }
 
     public static void setAttribute(Element src, String name, boolean value) {
         assert src != null;
 
-        if (value)
-            src.setAttribute(name, String.valueOf(true));
-        else
-            src.removeAttribute(name);
+        if (value) src.setAttribute(name, String.valueOf(true));
+        else src.removeAttribute(name);
     }
 
     public static void setText(Element element, String text) {
@@ -615,10 +596,12 @@ public class XmlUtil implements ICommon {
         assert instance.isEven(attributes.length);
 
         for (int i = 0; i < attributes.length; i++) {
-            if (attributes[++i] == Boolean.FALSE || attributes[i] == null)
-                continue;
+            if (attributes[++i] == Boolean.FALSE || attributes[i] == null) continue;
 
-            sB.append(' ').append(attributes[i - 1]).append("=\"").append(instance.escapeAttr(attributes[i].toString()))
+            sB.append(' ')
+                    .append(attributes[i - 1])
+                    .append("=\"")
+                    .append(instance.escapeAttr(attributes[i].toString()))
                     .append('"');
         }
 
@@ -635,11 +618,13 @@ public class XmlUtil implements ICommon {
         boolean isEven = instance.isEven(childAndOrAttributes.length);
 
         for (int i = isEven ? 0 : 1; i < childAndOrAttributes.length; i++) {
-            if (childAndOrAttributes[++i] == Boolean.FALSE)
-                continue;
+            if (childAndOrAttributes[++i] == Boolean.FALSE) continue;
 
-            sB.append(' ').append(childAndOrAttributes[i - 1]).append("=\"")
-                    .append(instance.escapeAttr(childAndOrAttributes[i].toString())).append('"');
+            sB.append(' ')
+                    .append(childAndOrAttributes[i - 1])
+                    .append("=\"")
+                    .append(instance.escapeAttr(childAndOrAttributes[i].toString()))
+                    .append('"');
         }
 
         sB.append('>');
@@ -671,13 +656,10 @@ public class XmlUtil implements ICommon {
     }
 
     private String serializeToStringImpl(Node node) {
-        if (node == null)
-            return EMPTY;
+        if (node == null) return EMPTY;
 
-        if (node instanceof Document)
-            return serializeToStringImpl(((Document) node).getDocumentElement());
-        else if (node instanceof Text)
-            return escapeContent(node.getNodeValue());
+        if (node instanceof Document) return serializeToStringImpl(((Document) node).getDocumentElement());
+        else if (node instanceof Text) return escapeContent(node.getNodeValue());
         else if (node instanceof Element) {
             StringBuilder sB = new StringBuilder();
 
@@ -691,13 +673,11 @@ public class XmlUtil implements ICommon {
 
             NodeList childNodes = node.getChildNodes();
             int length = childNodes.getLength();
-            if (length == 0)
-                sB.append(_SLASH).append(_GREATER_THAN);
+            if (length == 0) sB.append(_SLASH).append(_GREATER_THAN);
             else {
                 sB.append(_GREATER_THAN);
 
-                for (int i = 0; i < length; i++)
-                    sB.append(serializeToStringImpl(childNodes.item(i)));
+                for (int i = 0; i < length; i++) sB.append(serializeToStringImpl(childNodes.item(i)));
 
                 sB.append(_LESS_THAN).append(_SLASH).append(node.getNodeName()).append(_GREATER_THAN);
             }

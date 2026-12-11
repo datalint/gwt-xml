@@ -81,8 +81,12 @@ public abstract class XPathImpl {
         return elements;
     }
 
-    public <T> Map<String, T> evaluateElementsMap(Element element, String xPath, String attributeName,
-                                                  CollectionMode mode, TriConsumer<Map<String, T>, String, Element> consumer) {
+    public <T> Map<String, T> evaluateElementsMap(
+            Element element,
+            String xPath,
+            String attributeName,
+            CollectionMode mode,
+            TriConsumer<Map<String, T>, String, Element> consumer) {
         JsArray<JavaScriptObject> jsArray = evaluateNodesImpl(element, xPath);
 
         Map<String, T> elementsMap = mode.createMap(jsArray.length());
@@ -138,7 +142,8 @@ public abstract class XPathImpl {
     protected abstract double evaluateNumberImpl(JavaScriptObject element, String xPath);
 
     public int evaluatePosition(Element element, String xPath, Element reference) {
-        return evaluatePosition(evaluateNodesImpl(xMLUtil().getJsObject(element), xPath),
+        return evaluatePosition(
+                evaluateNodesImpl(xMLUtil().getJsObject(element), xPath),
                 xMLUtil().getJsObject(reference));
     }
 

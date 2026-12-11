@@ -2,6 +2,16 @@ package gwt.xml.server.parser;
 
 import gwt.xml.server.common.BasePooledObjectFactory;
 import gwt.xml.shared.ICommon;
+import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Properties;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import org.apache.commons.pool2.ObjectPool;
 import org.apache.commons.pool2.PooledObject;
 import org.apache.commons.pool2.impl.GenericObjectPool;
@@ -10,22 +20,10 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
 
-import javax.xml.transform.OutputKeys;
-import javax.xml.transform.Transformer;
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
-import java.io.StringWriter;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Properties;
-
 public class DocumentSerializer implements ICommon {
     private static DocumentSerializer instance = new DocumentSerializer();
 
-    private DocumentSerializer() {
-    }
+    private DocumentSerializer() {}
 
     public static List<String> serialize(Collection<Node> nodes) throws Exception {
         List<String> result = new ArrayList<>(nodes.size());
@@ -93,12 +91,10 @@ public class DocumentSerializer implements ICommon {
     private static String serialize(Node node, Transformer transformer) throws Exception {
         Object lock = node.getOwnerDocument();
 
-        if (lock == null)
-            lock = node;
+        if (lock == null) lock = node;
 
         synchronized (lock) {
-            if (node instanceof Attr || node instanceof Text)
-                return node.getNodeValue();
+            if (node instanceof Attr || node instanceof Text) return node.getNodeValue();
 
             StringWriter writer = new StringWriter();
 

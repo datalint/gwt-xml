@@ -3,12 +3,11 @@ package gwt.xml.shared;
 import gwt.xml.shared.common.CollectionMode;
 import gwt.xml.shared.common.TriConsumer;
 import gwt.xml.shared.impl.XPathImpl;
+import java.util.*;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.Text;
-
-import java.util.*;
 
 public class XPath implements ICommon {
     private static final XPathImpl impl = XPathImpl.getInstance();
@@ -166,13 +165,13 @@ public class XPath implements ICommon {
         return evaluateElements(document.getDocumentElement(), xPath);
     }
 
-    public static Map<String, Element> evaluateElementsMap(Element element, String xPath, String attributeName,
-                                                           CollectionMode mode) {
+    public static Map<String, Element> evaluateElementsMap(
+            Element element, String xPath, String attributeName, CollectionMode mode) {
         return impl.evaluateElementsMap(element, xPath, attributeName, mode, Lazy.elementsMapConsumer);
     }
 
-    public static Map<String, Element> evaluateElementsMap(Document document, String xPath, String attributeName,
-                                                           CollectionMode mode) {
+    public static Map<String, Element> evaluateElementsMap(
+            Document document, String xPath, String attributeName, CollectionMode mode) {
         return evaluateElementsMap(document.getDocumentElement(), xPath, attributeName, mode);
     }
 
@@ -184,23 +183,23 @@ public class XPath implements ICommon {
         return evaluateElementsMap(document.getDocumentElement(), xPath, attributeName);
     }
 
-    public static Map<String, List<Element>> evaluateListElementsMap(Element element, String xPath,
-                                                                     String attributeName, CollectionMode mode) {
+    public static Map<String, List<Element>> evaluateListElementsMap(
+            Element element, String xPath, String attributeName, CollectionMode mode) {
         return impl.evaluateElementsMap(element, xPath, attributeName, mode, Lazy.listElementsMapConsumer);
     }
 
-    public static Map<String, List<Element>> evaluateListElementsMap(Document document, String xPath,
-                                                                     String attributeName, CollectionMode mode) {
+    public static Map<String, List<Element>> evaluateListElementsMap(
+            Document document, String xPath, String attributeName, CollectionMode mode) {
         return evaluateListElementsMap(document.getDocumentElement(), xPath, attributeName, mode);
     }
 
-    public static Map<String, List<Element>> evaluateListElementsMap(Element element, String xPath,
-                                                                     String attributeName) {
+    public static Map<String, List<Element>> evaluateListElementsMap(
+            Element element, String xPath, String attributeName) {
         return evaluateListElementsMap(element, xPath, attributeName, CollectionMode.unordered);
     }
 
-    public static Map<String, List<Element>> evaluateListElementsMap(Document document, String xPath,
-                                                                     String attributeName) {
+    public static Map<String, List<Element>> evaluateListElementsMap(
+            Document document, String xPath, String attributeName) {
         return evaluateListElementsMap(document.getDocumentElement(), xPath, attributeName);
     }
 
@@ -240,6 +239,7 @@ public class XPath implements ICommon {
         private static final TriConsumer<Map<String, Element>, String, Element> elementsMapConsumer = Map::put;
 
         private static final TriConsumer<Map<String, List<Element>>, String, Element> listElementsMapConsumer =
-                (map, key, item) -> map.computeIfAbsent(key, k -> new ArrayList<>()).add(item);
+                (map, key, item) ->
+                        map.computeIfAbsent(key, k -> new ArrayList<>()).add(item);
     }
 }

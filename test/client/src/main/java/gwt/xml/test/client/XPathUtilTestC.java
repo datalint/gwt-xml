@@ -1,20 +1,19 @@
 package gwt.xml.test.client;
 
-import gwt.xml.shared.XmlParser;
-import org.w3c.dom.Element;
-
 import static gwt.xml.client.AssertionsC.assertEquals;
 import static gwt.xml.client.AssertionsC.assertNull;
 import static gwt.xml.shared.XPathUtil.getText;
 
+import gwt.xml.shared.XmlParser;
+import org.w3c.dom.Element;
+
 public class XPathUtilTestC {
     private static final XPathUtilTestC instance = new XPathUtilTestC();
 
+    private XPathUtilTestC() {}
+
     public static XPathUtilTestC getInstance() {
         return instance;
-    }
-
-    private XPathUtilTestC() {
     }
 
     public void testUtil() {

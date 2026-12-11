@@ -42,8 +42,8 @@ public class XmlParserImplSafari extends XmlParserImplStandard {
 	}-*/;
 
     @Override
-    protected native JavaScriptObject importNodeImpl(JavaScriptObject jsObject, JavaScriptObject importedNode,
-                                                     boolean deep) /*-{
+    protected native JavaScriptObject importNodeImpl(
+            JavaScriptObject jsObject, JavaScriptObject importedNode, boolean deep) /*-{
 		// Works around a Safari2 issue where importing a node will steal attributes
 		// from the original.
 		if (@gwt.xml.shared.impl.XmlParserImplSafari::isSafari2LevelWebKit()()) {

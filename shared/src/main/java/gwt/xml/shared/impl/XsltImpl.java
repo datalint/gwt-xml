@@ -4,8 +4,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.DocumentFragment;
 
 public class XsltImpl {
-    private XsltImpl() {
-    }
+    private XsltImpl() {}
 
     public static XsltImpl createInstance() {
         return new XsltImpl();

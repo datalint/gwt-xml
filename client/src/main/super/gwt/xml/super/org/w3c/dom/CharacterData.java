@@ -86,5 +86,4 @@ public interface CharacterData extends Node {
      * @return the specified substring
      */
     String substringData(int offset, int count);
-
 }

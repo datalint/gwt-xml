@@ -13,8 +13,7 @@ class XmlUtilImplIE extends XmlUtilImpl {
 
     private static int sHashCode;
 
-    XmlUtilImplIE() {
-    }
+    XmlUtilImplIE() {}
 
     @Override
     public int getHashCode(Element element) {

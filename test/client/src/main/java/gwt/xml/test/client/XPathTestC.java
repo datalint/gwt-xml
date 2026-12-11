@@ -1,26 +1,24 @@
 package gwt.xml.test.client;
 
-import gwt.xml.shared.XPath;
-import gwt.xml.shared.XmlParser;
-import org.w3c.dom.*;
-
-import java.util.Arrays;
-import java.util.List;
-
 import static gwt.xml.client.AssertionsC.*;
 import static gwt.xml.shared.XPath.*;
 import static gwt.xml.shared.XPathBuilder.TEXT;
 import static gwt.xml.shared.XPathBuilder.selfDescendant;
 import static gwt.xml.shared.XmlUtil.getFirstElementChild;
 
+import gwt.xml.shared.XPath;
+import gwt.xml.shared.XmlParser;
+import java.util.Arrays;
+import java.util.List;
+import org.w3c.dom.*;
+
 public class XPathTestC {
     private static final XPathTestC instance = new XPathTestC();
 
+    private XPathTestC() {}
+
     public static XPathTestC getInstance() {
         return instance;
-    }
-
-    private XPathTestC() {
     }
 
     public void test() {
@@ -33,10 +31,16 @@ public class XPathTestC {
         String xml = "<web><domain id='1'/><domain id='2'>domain <child/> 2</domain></web>";
         Element element = XmlParser.parse(xml).getDocumentElement();
 
-        assertEquals("<domain id=\"2\">domain <child/> 2</domain>", evaluateNode(element, "domain[@id='2']").toString());
+        assertEquals(
+                "<domain id=\"2\">domain <child/> 2</domain>",
+                evaluateNode(element, "domain[@id='2']").toString());
         assertEquals("domain ", evaluateNode(element, "domain[@id='2']/text()").toString());
-        assertEquals("[<domain id=\"2\">domain <child/> 2</domain>]", evaluateNodes(element, "domain[@id='2']").toString());
-        assertEquals("[domain ,  2]", evaluateNodes(element, "domain[@id='2']/text()").toString());
+        assertEquals(
+                "[<domain id=\"2\">domain <child/> 2</domain>]",
+                evaluateNodes(element, "domain[@id='2']").toString());
+        assertEquals(
+                "[domain ,  2]",
+                evaluateNodes(element, "domain[@id='2']/text()").toString());
 
         assertEquals("", evaluateString(element, "domain"));
         assertEquals("domain ", evaluateString(element, "domain/text()"));
@@ -45,9 +49,12 @@ public class XPathTestC {
         assertEquals("domain  2", evaluateString(element, "domain[@id='2']"));
         assertEquals("domain ", evaluateString(element, "domain[@id='2']/text()"));
 
-        assertEquals("domain ", XPath.<Text>evaluateNode(element, "domain/text()").toString());
+        assertEquals(
+                "domain ", XPath.<Text>evaluateNode(element, "domain/text()").toString());
         assertNull(XPath.<Text>evaluateNode(element, "domain[@id='1']/text()"));
-        assertEquals("domain ", XPath.<Text>evaluateNode(element, "domain[@id='2']/text()").toString());
+        assertEquals(
+                "domain ",
+                XPath.<Text>evaluateNode(element, "domain[@id='2']/text()").toString());
         assertEquals("domain ", evaluateText(XPath.<Element>evaluateNode(element, "domain[@id='2']")));
 
         assertTrue(evaluateNodes(element, "domain/@id").get(0) instanceof Attr);
@@ -89,10 +96,11 @@ public class XPathTestC {
 
     void testTextNode() {
         Document document = XmlParser.parse("""
-                <a><b>B</b><c>Old C</c></a>
-                """);
+            <a><b>B</b><c>Old C</c></a>
+            """);
 
-        List<Text> textNodes = XPath.evaluateNodes(document, selfDescendant(TEXT).build());
+        List<Text> textNodes =
+                XPath.evaluateNodes(document, selfDescendant(TEXT).build());
         assertEquals(2, textNodes.size());
         Text textNode = textNodes.get(0);
         assertEquals("B", textNode.getNodeValue());

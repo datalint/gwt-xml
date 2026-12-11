@@ -1,17 +1,16 @@
 package gwt.xml.server.dom;
 
 import gwt.xml.shared.ICommon;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
 public class NodeListImpl implements NodeList, ICommon {
-    private final static NodeListImpl EMPTY = new NodeListImpl();
-    private final static Predicate<String> TAG_ALL = name -> true;
+    private static final NodeListImpl EMPTY = new NodeListImpl();
+    private static final Predicate<String> TAG_ALL = name -> true;
 
     private final NodeImpl owner;
     private final String tagName;
@@ -37,10 +36,8 @@ public class NodeListImpl implements NodeList, ICommon {
     }
 
     protected List<Node> getNodes() {
-        if (owner == null)
-            return Collections.emptyList();
-        else if (tagName == null)
-            return owner.getChildNodesImpl();
+        if (owner == null) return Collections.emptyList();
+        else if (tagName == null) return owner.getChildNodesImpl();
 
         int childNodesRevision = owner.getChildNodesRevision();
 
@@ -66,15 +63,13 @@ public class NodeListImpl implements NodeList, ICommon {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
+        if (this == obj) return true;
 
         if (obj instanceof NodeList nodeList) {
             int length = getLength();
             if (length == nodeList.getLength()) {
                 for (int i = 0; i < length; i++) {
-                    if (!item(i).isEqualNode(nodeList.item(i)))
-                        return false;
+                    if (!item(i).isEqualNode(nodeList.item(i))) return false;
                 }
 
                 return true;

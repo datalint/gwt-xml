@@ -3,6 +3,12 @@ package gwt.xml.server.parser;
 import com.google.common.io.CharStreams;
 import gwt.xml.server.common.BasePooledObjectFactory;
 import gwt.xml.server.dom.DocumentImpl;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
 import org.apache.commons.pool2.ObjectPool;
 import org.apache.commons.pool2.PooledObject;
 import org.apache.commons.pool2.impl.GenericObjectPool;
@@ -11,19 +17,11 @@ import org.w3c.dom.Element;
 import org.xml.sax.InputSource;
 import org.xml.sax.helpers.DefaultHandler;
 
-import javax.xml.parsers.SAXParser;
-import javax.xml.parsers.SAXParserFactory;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-
 public class DocumentParser {
     private static String asXml(InputSource inputSource) throws IOException {
         InputStream inputStream = inputSource.getByteStream();
 
-        if (inputStream != null)
-            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+        if (inputStream != null) return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
 
         return CharStreams.toString(inputSource.getCharacterStream());
     }

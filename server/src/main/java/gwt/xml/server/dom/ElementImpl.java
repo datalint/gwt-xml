@@ -1,11 +1,10 @@
 package gwt.xml.server.dom;
 
 import gwt.xml.shared.XmlUtil;
-import org.w3c.dom.*;
-
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
+import org.w3c.dom.*;
 
 public class ElementImpl extends ParentNode implements Element {
     private final String tagName;
@@ -38,13 +37,11 @@ public class ElementImpl extends ParentNode implements Element {
     public void onChildNodesChanged(Node removed, Node appended) {
         Node parent = getParentNode();
 
-        if (parent instanceof NodeImpl)
-            ((NodeImpl) parent).onChildNodesChanged(null, null);
+        if (parent instanceof NodeImpl) ((NodeImpl) parent).onChildNodesChanged(null, null);
 
         childNodesRevision++;
 
-        if (removed == null && appended == null)
-            return;
+        if (removed == null && appended == null) return;
 
         Document ownerDocument = getOwnerDocument();
 
@@ -61,13 +58,11 @@ public class ElementImpl extends ParentNode implements Element {
 
     @Override
     public void appendElementsByTagName(List<Node> holder, Predicate<String> predicate) {
-        if (children == null)
-            return;
+        if (children == null) return;
 
         for (Node child : children) {
             if (child instanceof ElementImpl) {
-                if (predicate.test(child.getNodeName()))
-                    holder.add(child);
+                if (predicate.test(child.getNodeName())) holder.add(child);
 
                 ((ElementImpl) child).appendElementsByTagName(holder, predicate);
             }
@@ -96,8 +91,7 @@ public class ElementImpl extends ParentNode implements Element {
 
     @Override
     public void setAttribute(String name, String value) {
-        if (attributes == null)
-            attributes = new LinkedHashMap<>();
+        if (attributes == null) attributes = new LinkedHashMap<>();
 
         value = nonNull(value);
 
@@ -109,8 +103,7 @@ public class ElementImpl extends ParentNode implements Element {
             if (ID.equals(name) && getParentNode() != null) {
                 Document ownerDocument = getOwnerDocument();
 
-                if (ownerDocument instanceof DocumentImpl)
-                    ((DocumentImpl) ownerDocument).updateIdMap(oldValue, this);
+                if (ownerDocument instanceof DocumentImpl) ((DocumentImpl) ownerDocument).updateIdMap(oldValue, this);
             }
         }
     }
@@ -119,16 +112,14 @@ public class ElementImpl extends ParentNode implements Element {
         String value = null;
 
         if (attributes != null && (value = attributes.remove(name)) != null) {
-            if (attributes.isEmpty())
-                attributes = null;
+            if (attributes.isEmpty()) attributes = null;
 
             attributesRevision++;
 
             if (ID.equals(name)) {
                 Document ownerDocument = getOwnerDocument();
 
-                if (ownerDocument instanceof DocumentImpl)
-                    ((DocumentImpl) ownerDocument).updateIdMap(value, this);
+                if (ownerDocument instanceof DocumentImpl) ((DocumentImpl) ownerDocument).updateIdMap(value, this);
             }
         }
 
@@ -145,8 +136,7 @@ public class ElementImpl extends ParentNode implements Element {
         if (attributes != null) {
             String value = attributes.get(name);
 
-            if (value != null)
-                return new AttrImpl(this, name, value);
+            if (value != null) return new AttrImpl(this, name, value);
         }
 
         return null;
@@ -213,13 +203,11 @@ public class ElementImpl extends ParentNode implements Element {
             for (Entry<String, String> entry : attributes.entrySet())
                 sB.append(_SPACE).append(XmlUtil.serializeToString(entry.getKey(), entry.getValue()));
 
-        if (children == null)
-            sB.append(_SLASH).append(_GREATER_THAN);
+        if (children == null) sB.append(_SLASH).append(_GREATER_THAN);
         else {
             sB.append(_GREATER_THAN);
 
-            for (Node child : children)
-                sB.append(child);
+            for (Node child : children) sB.append(child);
 
             sB.append(_LESS_THAN).append(_SLASH).append(getNodeName()).append(_GREATER_THAN);
         }

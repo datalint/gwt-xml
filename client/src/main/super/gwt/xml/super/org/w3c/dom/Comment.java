@@ -18,5 +18,4 @@ package org.w3c.dom;
 /**
  * This interface describes comment XML nodes.
  */
-public interface Comment extends CharacterData {
-}
+public interface Comment extends CharacterData {}

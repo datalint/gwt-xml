@@ -58,8 +58,7 @@ class NamedNodeMapImpl extends NodeListImpl implements NamedNodeMap {
     @Override
     public Node setNamedItem(Node arg) {
         try {
-            return NodeImpl.build(XmlParserImpl.setNamedItem(this.getJsObject(),
-                    ((DOMItem) arg).getJsObject()));
+            return NodeImpl.build(XmlParserImpl.setNamedItem(this.getJsObject(), ((DOMItem) arg).getJsObject()));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
         }
@@ -72,8 +71,7 @@ class NamedNodeMapImpl extends NodeListImpl implements NamedNodeMap {
     @Override
     public Node removeNamedItem(String name) {
         try {
-            return NodeImpl.build(XmlParserImpl.removeNamedItem(this.getJsObject(),
-                    name));
+            return NodeImpl.build(XmlParserImpl.removeNamedItem(this.getJsObject(), name));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
         }

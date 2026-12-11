@@ -1,13 +1,12 @@
 package gwt.xml.server.dom;
 
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-import org.w3c.dom.Text;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.w3c.dom.Text;
 
 public abstract class ParentNode extends NodeImpl {
     protected List<Node> children;
@@ -26,16 +25,14 @@ public abstract class ParentNode extends NodeImpl {
     }
 
     protected void preAppendChild(Node child) {
-        if (child.getParentNode() != null)
-            child.getParentNode().removeChild(child);
+        if (child.getParentNode() != null) child.getParentNode().removeChild(child);
 
         children.remove(child);
     }
 
     @Override
     public Node insertBefore(Node newChild, Node refChild) {
-        if (refChild == null)
-            return appendChild(newChild);
+        if (refChild == null) return appendChild(newChild);
 
         preAppendChild(newChild);
 
@@ -66,8 +63,7 @@ public abstract class ParentNode extends NodeImpl {
     public Node removeChild(Node oldChild) {
         children.remove(oldChild);
 
-        if (children.isEmpty())
-            children = null;
+        if (children.isEmpty()) children = null;
 
         setOwner(oldChild, getOwnerDocument());
 
@@ -78,8 +74,7 @@ public abstract class ParentNode extends NodeImpl {
 
     @Override
     public Node appendChild(Node newChild) {
-        if (children == null)
-            children = new ArrayList<>();
+        if (children == null) children = new ArrayList<>();
 
         preAppendChild(newChild);
 
@@ -98,8 +93,7 @@ public abstract class ParentNode extends NodeImpl {
 
     @Override
     public void normalize() {
-        if (children == null)
-            return;
+        if (children == null) return;
 
         Text previousText = null;
         Iterator<Node> iterator = children.iterator();
@@ -110,8 +104,7 @@ public abstract class ParentNode extends NodeImpl {
                 String nodeValue = next.getNodeValue();
                 boolean isEmpty = nodeValue.isEmpty();
                 if (isEmpty || previousText != null) {
-                    if (!isEmpty)
-                        previousText.appendData(nodeValue);
+                    if (!isEmpty) previousText.appendData(nodeValue);
 
                     iterator.remove();
                 } else {
@@ -126,15 +119,13 @@ public abstract class ParentNode extends NodeImpl {
 
     @Override
     public String getTextContent() {
-        if (children == null)
-            return EMPTY;
+        if (children == null) return EMPTY;
 
         StringBuilder sB = new StringBuilder();
         for (Node child : children) {
             String textContent = child.getTextContent();
 
-            if (textContent != null)
-                sB.append(textContent);
+            if (textContent != null) sB.append(textContent);
         }
 
         return sB.toString();
@@ -165,8 +156,7 @@ public abstract class ParentNode extends NodeImpl {
     public Node getPreviousSibling(Node refChild) {
         int index = getChildIndex(refChild);
 
-        if (index > 0)
-            return children.get(index - 1);
+        if (index > 0) return children.get(index - 1);
 
         return null;
     }
@@ -174,8 +164,7 @@ public abstract class ParentNode extends NodeImpl {
     public Node getNextSibling(Node refChild) {
         int index = getChildIndex(refChild);
 
-        if (index >= 0 && index < children.size() - 1)
-            return children.get(index + 1);
+        if (index >= 0 && index < children.size() - 1) return children.get(index + 1);
 
         return null;
     }

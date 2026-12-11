@@ -26,6 +26,7 @@ public class DOMParseException extends DOMException {
      * Maximum size of error message in summary.
      */
     private static final int MAX_SUMMARY_LENGTH = 128;
+
     private String contents;
 
     public DOMParseException() {

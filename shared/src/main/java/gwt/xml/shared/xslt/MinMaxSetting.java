@@ -19,11 +19,10 @@ public class MinMaxSetting extends AbstractSetting {
 
     @Override
     public String styleSheet() {
-        StringBuilder sB = new StringBuilder(
-                "<?xml version=\"1.0\" encoding=\"UTF-8\"?><xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"");
+        StringBuilder sB = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?><xsl:stylesheet version=\"1.0\""
+                + " xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"");
 
-        if (nameSpace.length() > 0)
-            sB.append(' ').append(nameSpace);
+        if (nameSpace.length() > 0) sB.append(' ').append(nameSpace);
 
         sB.append("><xsl:output method=\"text\" /><xsl:template match=\"/\"><xsl:for-each select=\"");
 
@@ -32,13 +31,12 @@ public class MinMaxSetting extends AbstractSetting {
 
         sB.append("\"><xsl:sort select=\"").append(xPathChild).append('"');
 
-        if (isNumber)
-            sB.append(" data-type=\"number\"");
+        if (isNumber) sB.append(" data-type=\"number\"");
 
-        if (isMax)
-            sB.append(" order=\"descending\"");
+        if (isMax) sB.append(" order=\"descending\"");
 
-        sB.append(" /><xsl:if test=\"position()=1\"><xsl:value-of select=\"").append(xPathChild)
+        sB.append(" /><xsl:if test=\"position()=1\"><xsl:value-of select=\"")
+                .append(xPathChild)
                 .append("\" /></xsl:if></xsl:for-each></xsl:template></xsl:stylesheet>");
 
         return sB.toString();

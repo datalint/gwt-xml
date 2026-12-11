@@ -21,5 +21,4 @@ package org.w3c.dom;
  * parse error to have an unresolved entity reference in a document, and
  * resolved ones are replaced with their definitions.
  */
-public interface EntityReference extends Node {
-}
+public interface EntityReference extends Node {}

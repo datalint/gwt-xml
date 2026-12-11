@@ -1,8 +1,9 @@
 package gwt.xml.shared;
 
+import static gwt.xml.shared.CommonUtil.split;
+
 import gwt.xml.shared.expression.*;
 import gwt.xml.shared.xpath.*;
-
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
@@ -10,8 +11,6 @@ import java.util.NoSuchElementException;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
-import static gwt.xml.shared.CommonUtil.split;
 
 public class XPathBuilder implements ICommon {
     public static final String NODE = "node()";
@@ -21,8 +20,7 @@ public class XPathBuilder implements ICommon {
     public static final IExpression POSITION = new Lit("position()");
     public static final IExpression TEXT = new Lit("text()");
 
-    private XPathBuilder() {
-    }
+    private XPathBuilder() {}
 
     private static RuntimeException noValuePresent() {
         return new NoSuchElementException("No value present");
@@ -38,13 +36,13 @@ public class XPathBuilder implements ICommon {
         return wrap;
     }
 
-    private static <T> IExpression reduce(Function<T, IExpression> mapper, BinaryOperator<IExpression> accumulator,
-                                          Stream<T> stream) {
+    private static <T> IExpression reduce(
+            Function<T, IExpression> mapper, BinaryOperator<IExpression> accumulator, Stream<T> stream) {
         return stream.map(mapper).reduce(accumulator).orElseThrow(XPathBuilder::noValuePresent);
     }
 
-    private static <T> IExpression reduce(Function<T, IExpression> mapper, BinaryOperator<IExpression> accumulator,
-                                          T... arguments) {
+    private static <T> IExpression reduce(
+            Function<T, IExpression> mapper, BinaryOperator<IExpression> accumulator, T... arguments) {
         return reduce(mapper, accumulator, Arrays.stream(arguments));
     }
 
@@ -79,8 +77,7 @@ public class XPathBuilder implements ICommon {
     public static IExpression hasAttributeValuesOr(String name, String value, String... values) {
         IExpression equal = equalAttribute(name, value);
 
-        if (values.length == 0)
-            return equal;
+        if (values.length == 0) return equal;
 
         return or(equal, createExpressions(_value -> equalAttribute(name, _value), values));
     }
@@ -95,7 +92,8 @@ public class XPathBuilder implements ICommon {
         return split((head, tail) -> xPathHasAnyAttributeValues(xPath, name, head, tail), values);
     }
 
-    public static IExpression xPathHasAnyAttributeValues(IExpression xPath, String name, String value, String... values) {
+    public static IExpression xPathHasAnyAttributeValues(
+            IExpression xPath, String name, String value, String... values) {
         return xPathPredicate(xPath, hasAttributeValuesOr(name, value, values));
     }
 
@@ -116,13 +114,13 @@ public class XPathBuilder implements ICommon {
     }
 
     public static IExpression allTags(String includedTagName, String... includedTagNames) {
-        return xPathPredicate(WILDCARD, or(self(includedTagName), createExpressions(XPathBuilder::self,
-                includedTagNames)));
+        return xPathPredicate(
+                WILDCARD, or(self(includedTagName), createExpressions(XPathBuilder::self, includedTagNames)));
     }
 
     public static IExpression allTagsExcept(String excludedTagName, String... excludedTagNames) {
-        return xPathPredicate(WILDCARD, not(or(self(excludedTagName), createExpressions(XPathBuilder::self,
-                excludedTagNames))));
+        return xPathPredicate(
+                WILDCARD, not(or(self(excludedTagName), createExpressions(XPathBuilder::self, excludedTagNames))));
     }
 
     public static IExpression and(IExpression first, IExpression... expressions) {
@@ -183,10 +181,8 @@ public class XPathBuilder implements ICommon {
     public static <T> IExpression createParenthesesAnd(Collection<T> arguments, Function<T, IExpression> creator) {
         int size = arguments.size();
 
-        if (size == 0)
-            return null;
-        else if (size == 1)
-            return creator.apply(arguments.iterator().next());
+        if (size == 0) return null;
+        else if (size == 1) return creator.apply(arguments.iterator().next());
 
         IExpression first = null;
         IExpression[] expressions = new IExpression[size - 1];
@@ -195,10 +191,8 @@ public class XPathBuilder implements ICommon {
         for (T argument : arguments) {
             IExpression expression = creator.apply(argument);
 
-            if (first == null)
-                first = parentheses(expression);
-            else
-                expressions[index++] = parentheses(expression);
+            if (first == null) first = parentheses(expression);
+            else expressions[index++] = parentheses(expression);
         }
 
         return and(first, expressions);
@@ -237,8 +231,7 @@ public class XPathBuilder implements ICommon {
     }
 
     public static IExpression equalAttribute(String name, String value) {
-        if (value == null)
-            return attr(name);
+        if (value == null) return attr(name);
 
         return equal(attr(name), quote(value));
     }
@@ -283,8 +276,8 @@ public class XPathBuilder implements ICommon {
         return xPathHasAnyAttributeNames(WILDCARD, attributeName, attributeNames);
     }
 
-    public static IExpression xPathHasAnyAttributeNames(IExpression expression, String attributeName,
-                                                        String... attributeNames) {
+    public static IExpression xPathHasAnyAttributeNames(
+            IExpression expression, String attributeName, String... attributeNames) {
         return xPathPredicate(expression, or(attr(attributeName), createAttrExpressions(attributeNames)));
     }
 

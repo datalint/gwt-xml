@@ -70,6 +70,14 @@ class NodeImpl extends DOMItem implements Node {
         }
     }
 
+    private static native boolean hasIsEqualNode(Object object) /*-{
+        return !!object && !!object.isEqualNode;
+    }-*/;
+
+    private static native boolean callIsEqualNode(Object thisObject, Object thatObject) /*-{
+        return thisObject.isEqualNode(thatObject);
+    }-*/;
+
     /**
      * This function delegates to the native method <code>appendChild</code> in
      * XmlParserImpl.
@@ -77,8 +85,7 @@ class NodeImpl extends DOMItem implements Node {
     public Node appendChild(Node newChild) {
         try {
             final JavaScriptObject newChildJs = ((DOMItem) newChild).getJsObject();
-            final JavaScriptObject appendChildResults = XmlParserImpl.appendChild(
-                    this.getJsObject(), newChildJs);
+            final JavaScriptObject appendChildResults = XmlParserImpl.appendChild(this.getJsObject(), newChildJs);
             return NodeImpl.build(appendChildResults);
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
@@ -194,8 +201,8 @@ class NodeImpl extends DOMItem implements Node {
             } else {
                 refChildJs = null;
             }
-            final JavaScriptObject insertBeforeResults = XmlParserImpl.insertBefore(
-                    this.getJsObject(), newChildJs, refChildJs);
+            final JavaScriptObject insertBeforeResults =
+                    XmlParserImpl.insertBefore(this.getJsObject(), newChildJs, refChildJs);
             return NodeImpl.build(insertBeforeResults);
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
@@ -217,8 +224,7 @@ class NodeImpl extends DOMItem implements Node {
     public Node removeChild(Node oldChild) {
         try {
             final JavaScriptObject oldChildJs = ((DOMItem) oldChild).getJsObject();
-            final JavaScriptObject removeChildResults = XmlParserImpl.removeChild(
-                    this.getJsObject(), oldChildJs);
+            final JavaScriptObject removeChildResults = XmlParserImpl.removeChild(this.getJsObject(), oldChildJs);
             return NodeImpl.build(removeChildResults);
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
@@ -233,8 +239,8 @@ class NodeImpl extends DOMItem implements Node {
         try {
             final JavaScriptObject newChildJs = ((DOMItem) newChild).getJsObject();
             final JavaScriptObject oldChildJs = ((DOMItem) oldChild).getJsObject();
-            final JavaScriptObject replaceChildResults = XmlParserImpl.replaceChild(
-                    this.getJsObject(), newChildJs, oldChildJs);
+            final JavaScriptObject replaceChildResults =
+                    XmlParserImpl.replaceChild(this.getJsObject(), newChildJs, oldChildJs);
             return NodeImpl.build(replaceChildResults);
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
@@ -265,18 +271,9 @@ class NodeImpl extends DOMItem implements Node {
 		return jsNode.compareDocumentPosition(jsNodeOther);
 	}-*/;
 
-    private static native boolean hasIsEqualNode(Object object) /*-{
-        return !!object && !!object.isEqualNode;
-    }-*/;
-
-    private static native boolean callIsEqualNode(Object thisObject, Object thatObject) /*-{
-        return thisObject.isEqualNode(thatObject);
-    }-*/;
-
     @Override
     public boolean isEqualNode(Node arg) {
-        if (isSameNode(arg))
-            return true;
+        if (isSameNode(arg)) return true;
         else if (hasIsEqualNode(this.getJsObject()) && arg instanceof DOMItem)
             return callIsEqualNode(this.getJsObject(), ((DOMItem) arg).getJsObject());
 

@@ -2,19 +2,24 @@ package gwt.xml.server.dom;
 
 import gwt.xml.shared.ICommon;
 import gwt.xml.shared.XmlUtil;
-import org.w3c.dom.*;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
+import org.w3c.dom.*;
 
 public abstract class NodeImpl implements Node, ICommon {
     protected Node owner;
 
     public NodeImpl(Node owner) {
         this.owner = owner;
+    }
+
+    public static void setOwner(Node node, Node owner) {
+        assert node instanceof NodeImpl;
+
+        ((NodeImpl) node).owner = owner;
     }
 
     public int getChildNodesRevision() {
@@ -25,11 +30,9 @@ public abstract class NodeImpl implements Node, ICommon {
         return Collections.emptyList();
     }
 
-    public void onChildNodesChanged(Node removed, Node appended) {
-    }
+    public void onChildNodesChanged(Node removed, Node appended) {}
 
-    public void appendElementsByTagName(List<Node> holder, Predicate<String> predicate) {
-    }
+    public void appendElementsByTagName(List<Node> holder, Predicate<String> predicate) {}
 
     @Override
     public String getNodeValue() {
@@ -37,8 +40,7 @@ public abstract class NodeImpl implements Node, ICommon {
     }
 
     @Override
-    public void setNodeValue(String nodeValue) {
-    }
+    public void setNodeValue(String nodeValue) {}
 
     @Override
     public Node getParentNode() {
@@ -62,16 +64,14 @@ public abstract class NodeImpl implements Node, ICommon {
 
     @Override
     public Node getPreviousSibling() {
-        if (owner instanceof ParentNode)
-            return ((ParentNode) owner).getPreviousSibling(this);
+        if (owner instanceof ParentNode) return ((ParentNode) owner).getPreviousSibling(this);
 
         return null;
     }
 
     @Override
     public Node getNextSibling() {
-        if (owner instanceof ParentNode)
-            return ((ParentNode) owner).getNextSibling(this);
+        if (owner instanceof ParentNode) return ((ParentNode) owner).getNextSibling(this);
 
         return null;
     }
@@ -83,18 +83,10 @@ public abstract class NodeImpl implements Node, ICommon {
 
     @Override
     public Document getOwnerDocument() {
-        if (this instanceof Document)
-            return null;
-        else if (owner instanceof Document)
-            return (Document) owner;
+        if (this instanceof Document) return null;
+        else if (owner instanceof Document) return (Document) owner;
 
         return owner.getOwnerDocument();
-    }
-
-    public static void setOwner(Node node, Node owner) {
-        assert node instanceof NodeImpl;
-
-        ((NodeImpl) node).owner = owner;
     }
 
     @Override
@@ -123,8 +115,7 @@ public abstract class NodeImpl implements Node, ICommon {
     }
 
     @Override
-    public void normalize() {
-    }
+    public void normalize() {}
 
     @Override
     public String getNamespaceURI() {
@@ -136,8 +127,7 @@ public abstract class NodeImpl implements Node, ICommon {
         String name = getNodeName();
 
         int index = name.indexOf(_COLON);
-        if (index >= 0)
-            return name.substring(0, index);
+        if (index >= 0) return name.substring(0, index);
 
         return null;
     }
@@ -164,11 +154,13 @@ public abstract class NodeImpl implements Node, ICommon {
 
     @Override
     public boolean isEqualNode(Node arg) {
-        return equals(arg) || arg != null && getNodeType() == arg.getNodeType()
-                && Objects.equals(getNodeName(), arg.getNodeName())
-                && Objects.equals(getNodeValue(), arg.getNodeValue())
-                && Objects.equals(getAttributes(), arg.getAttributes())
-                && getChildNodes().equals(arg.getChildNodes());
+        return equals(arg)
+                || arg != null
+                        && getNodeType() == arg.getNodeType()
+                        && Objects.equals(getNodeName(), arg.getNodeName())
+                        && Objects.equals(getNodeValue(), arg.getNodeValue())
+                        && Objects.equals(getAttributes(), arg.getAttributes())
+                        && getChildNodes().equals(arg.getChildNodes());
     }
 
     @Override
@@ -180,28 +172,22 @@ public abstract class NodeImpl implements Node, ICommon {
     public short compareDocumentPosition(Node other) {
         if (equals(other) || equals(other.getOwnerDocument()))
             return DOCUMENT_POSITION_FOLLOWING + DOCUMENT_POSITION_CONTAINED_BY;
-        else if (getOwnerDocument().equals(other))
-            return DOCUMENT_POSITION_PRECEDING + DOCUMENT_POSITION_CONTAINS;
+        else if (getOwnerDocument().equals(other)) return DOCUMENT_POSITION_PRECEDING + DOCUMENT_POSITION_CONTAINS;
 
         Element closestCommonAncestor = XmlUtil.getClosestCommonAncestor(this, other);
 
-        if (closestCommonAncestor == null)
-            return DOCUMENT_POSITION_DISCONNECTED;
+        if (closestCommonAncestor == null) return DOCUMENT_POSITION_DISCONNECTED;
 
         Set<Node> ancestors = XmlUtil.ancestorSet(this, true, closestCommonAncestor, true);
-        if (ancestors.contains(other))
-            return DOCUMENT_POSITION_PRECEDING + DOCUMENT_POSITION_CONTAINS;
+        if (ancestors.contains(other)) return DOCUMENT_POSITION_PRECEDING + DOCUMENT_POSITION_CONTAINS;
 
         Set<Node> otherAncestors = XmlUtil.ancestorSet(other, true, closestCommonAncestor, true);
-        if (otherAncestors.contains(this))
-            return DOCUMENT_POSITION_FOLLOWING + DOCUMENT_POSITION_CONTAINED_BY;
+        if (otherAncestors.contains(this)) return DOCUMENT_POSITION_FOLLOWING + DOCUMENT_POSITION_CONTAINED_BY;
 
         Node child = closestCommonAncestor.getFirstChild();
         do {
-            if (ancestors.contains(child))
-                return DOCUMENT_POSITION_FOLLOWING;
-            else if (otherAncestors.contains(child))
-                return DOCUMENT_POSITION_PRECEDING;
+            if (ancestors.contains(child)) return DOCUMENT_POSITION_FOLLOWING;
+            else if (otherAncestors.contains(child)) return DOCUMENT_POSITION_PRECEDING;
 
             child = child.getNextSibling();
         } while (true);
@@ -213,8 +199,7 @@ public abstract class NodeImpl implements Node, ICommon {
     }
 
     @Override
-    public void setTextContent(String textContent) {
-    }
+    public void setTextContent(String textContent) {}
 
     @Override
     public boolean isSupported(String feature, String version) {

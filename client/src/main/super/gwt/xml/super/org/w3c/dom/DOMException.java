@@ -45,5 +45,4 @@ public class DOMException extends RuntimeException {
     public short getCode() {
         return code;
     }
-
 }

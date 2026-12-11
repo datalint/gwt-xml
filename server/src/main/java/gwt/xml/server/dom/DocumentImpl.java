@@ -1,12 +1,11 @@
 package gwt.xml.server.dom;
 
-import org.w3c.dom.*;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
+import org.w3c.dom.*;
 
 public class DocumentImpl extends NodeImpl implements Document {
     public static final String KEY_id = "id";
@@ -22,14 +21,11 @@ public class DocumentImpl extends NodeImpl implements Document {
     }
 
     void updateIdMap(String oldValue, Element element) {
-        if (idMap == null)
-            return;
+        if (idMap == null) return;
 
-        if (oldValue != null)
-            idMap.remove(oldValue);
+        if (oldValue != null) idMap.remove(oldValue);
 
-        if (element != null)
-            idMap.put(element.getAttribute(ID), element);
+        if (element != null) idMap.put(element.getAttribute(ID), element);
     }
 
     @Override
@@ -49,11 +45,9 @@ public class DocumentImpl extends NodeImpl implements Document {
 
     @Override
     public void appendElementsByTagName(List<Node> holder, Predicate<String> predicate) {
-        if (element == null)
-            return;
+        if (element == null) return;
 
-        if (predicate.test(element.getNodeName()))
-            holder.add(element);
+        if (predicate.test(element.getNodeName())) holder.add(element);
 
         element.appendElementsByTagName(holder, predicate);
     }
@@ -72,8 +66,7 @@ public class DocumentImpl extends NodeImpl implements Document {
     public Node cloneNode(boolean deep) {
         DocumentImpl document = new DocumentImpl();
 
-        if (deep && element != null)
-            document.element = (ElementImpl) element.cloneNode(true);
+        if (deep && element != null) document.element = (ElementImpl) element.cloneNode(true);
 
         return document;
     }
@@ -137,8 +130,7 @@ public class DocumentImpl extends NodeImpl implements Document {
             for (int i = 0; i < nodeList.getLength(); i++) {
                 Element element = (Element) nodeList.item(i);
 
-                if (element.hasAttribute(KEY_id))
-                    idMap.put(element.getAttribute(KEY_id), element);
+                if (element.hasAttribute(KEY_id)) idMap.put(element.getAttribute(KEY_id), element);
             }
         }
 
@@ -200,8 +192,7 @@ public class DocumentImpl extends NodeImpl implements Document {
 
     @Override
     public void normalize() {
-        if (element != null)
-            element.normalize();
+        if (element != null) element.normalize();
     }
 
     @Override
@@ -215,8 +206,7 @@ public class DocumentImpl extends NodeImpl implements Document {
     }
 
     @Override
-    public void setXmlStandalone(boolean xmlStandalone) {
-    }
+    public void setXmlStandalone(boolean xmlStandalone) {}
 
     @Override
     public String getXmlVersion() {
@@ -224,8 +214,7 @@ public class DocumentImpl extends NodeImpl implements Document {
     }
 
     @Override
-    public void setXmlVersion(String xmlVersion) {
-    }
+    public void setXmlVersion(String xmlVersion) {}
 
     @Override
     public DocumentType getDoctype() {

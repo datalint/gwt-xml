@@ -14,8 +14,7 @@ public class Quote extends Lit {
         int s;
         int d;
 
-        if ((s = source.indexOf('\'')) < 0)
-            target.append('\'').append(source).append('\'');
+        if ((s = source.indexOf('\'')) < 0) target.append('\'').append(source).append('\'');
         else if ((d = source.indexOf('"')) < 0)
             target.append('"').append(source).append('"');
         else {
@@ -26,8 +25,7 @@ public class Quote extends Lit {
             int index = 0;
             for (int i = Math.min(s, d) + 1; i < source.length(); i++) {
                 if (source.charAt(i) == m) {
-                    if (index > 0)
-                        target.append(',');
+                    if (index > 0) target.append(',');
 
                     target.append(m).append(source, index, i).append(m);
 

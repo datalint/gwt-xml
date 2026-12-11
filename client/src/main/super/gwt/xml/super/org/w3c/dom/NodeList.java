@@ -34,5 +34,4 @@ public interface NodeList {
      * @return the item at this index
      */
     Node item(int index);
-
 }

@@ -31,8 +31,7 @@ public abstract class XmlParserImpl {
     /**
      * Not globally instantable.
      */
-    XmlParserImpl() {
-    }
+    XmlParserImpl() {}
 
     public static XmlParserImpl getInstance() {
         return impl;
@@ -66,8 +65,8 @@ public abstract class XmlParserImpl {
 		return jsObject.createElement(tagName);
 	}-*/;
 
-    static native JavaScriptObject createProcessingInstruction(JavaScriptObject jsObject, String target,
-                                                               String data) /*-{
+    static native JavaScriptObject createProcessingInstruction(
+            JavaScriptObject jsObject, String target, String data) /*-{
 		return jsObject.createProcessingInstruction(target, data);
 	}-*/;
 
@@ -192,8 +191,8 @@ public abstract class XmlParserImpl {
         return impl.importNodeImpl(jsObject, importedNode, deep);
     }
 
-    static native JavaScriptObject insertBefore(JavaScriptObject jsObject, JavaScriptObject newChildJs,
-                                                JavaScriptObject refChildJs) /*-{
+    static native JavaScriptObject insertBefore(
+            JavaScriptObject jsObject, JavaScriptObject newChildJs, JavaScriptObject refChildJs) /*-{
 		return jsObject.insertBefore(newChildJs, refChildJs);
 	}-*/;
 
@@ -224,8 +223,8 @@ public abstract class XmlParserImpl {
 		return jsObject.removeNamedItem(name);
 	}-*/;
 
-    static native JavaScriptObject replaceChild(JavaScriptObject jsObject, JavaScriptObject newChildJs,
-                                                JavaScriptObject oldChildJs) /*-{
+    static native JavaScriptObject replaceChild(
+            JavaScriptObject jsObject, JavaScriptObject newChildJs, JavaScriptObject oldChildJs) /*-{
 		return jsObject.replaceChild(newChildJs, oldChildJs);
 	}-*/;
 
@@ -277,8 +276,8 @@ public abstract class XmlParserImpl {
 
     protected abstract String getPrefixImpl(JavaScriptObject jsObject);
 
-    protected abstract JavaScriptObject importNodeImpl(JavaScriptObject jsObject, JavaScriptObject importedNode,
-                                                       boolean deep);
+    protected abstract JavaScriptObject importNodeImpl(
+            JavaScriptObject jsObject, JavaScriptObject importedNode, boolean deep);
 
     protected abstract JavaScriptObject parseImpl(String contents);
 

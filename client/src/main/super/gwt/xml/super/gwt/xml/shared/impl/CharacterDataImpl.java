@@ -23,8 +23,7 @@ import org.w3c.dom.DOMException;
 /**
  * This class implements the CharacterData interface.
  */
-abstract class CharacterDataImpl extends NodeImpl implements
-        CharacterData {
+abstract class CharacterDataImpl extends NodeImpl implements CharacterData {
 
     protected CharacterDataImpl(JavaScriptObject o) {
         super(o);

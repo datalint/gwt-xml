@@ -3,27 +3,24 @@ package gwt.xml.shared.impl;
 import gwt.xml.shared.ICommon;
 import gwt.xml.shared.common.CollectionMode;
 import gwt.xml.shared.common.TriConsumer;
-import org.w3c.dom.Element;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-
-import javax.xml.namespace.QName;
-import javax.xml.xpath.XPathConstants;
-import javax.xml.xpath.XPathFactory;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import javax.xml.namespace.QName;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathFactory;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
-public class XPathImpl
-        implements ICommon {
+public class XPathImpl implements ICommon {
     public static final String className = XPathImpl.class.getName();
+
+    protected XPathImpl() {}
 
     public static XPathImpl getInstance() {
         return Lazy.instance;
-    }
-
-    protected XPathImpl() {
     }
 
     public String[] evaluateAttrValues(Element element, String xPath) {
@@ -78,8 +75,12 @@ public class XPathImpl
         return elements;
     }
 
-    public <T> Map<String, T> evaluateElementsMap(Element element, String xPath, String attributeName,
-                                                  CollectionMode mode, TriConsumer<Map<String, T>, String, Element> consumer) {
+    public <T> Map<String, T> evaluateElementsMap(
+            Element element,
+            String xPath,
+            String attributeName,
+            CollectionMode mode,
+            TriConsumer<Map<String, T>, String, Element> consumer) {
         NodeList nodeList = evaluateNodeList(element, xPath);
 
         int length = nodeList.getLength();
@@ -119,8 +120,7 @@ public class XPathImpl
 
         int length = nodeList.getLength();
         for (int i = 0; i < length; i++) {
-            if (nodeList.item(i) == reference)
-                return i + 1;
+            if (nodeList.item(i) == reference) return i + 1;
         }
 
         return 0;

@@ -3,14 +3,12 @@ package gwt.xml.shared;
 import gwt.xml.shared.expression.IExpression;
 import gwt.xml.shared.xml.XmlAttribute;
 import gwt.xml.shared.xml.XmlElement;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class XmlBuilder {
-    private XmlBuilder() {
-    }
+    private XmlBuilder() {}
 
     public static IExpression createDivElement(String text) {
         return createXmlElement(ICommon.DIV, text);

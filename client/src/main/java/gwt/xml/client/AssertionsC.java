@@ -1,7 +1,6 @@
 package gwt.xml.client;
 
 import gwt.xml.shared.ICommon;
-
 import java.util.Objects;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
@@ -9,6 +8,8 @@ import java.util.function.Predicate;
 
 public class AssertionsC implements ICommon {
     private static BiConsumer<Boolean, String> messageConsumer;
+
+    private AssertionsC() {}
 
     public static void setMessageConsumer(BiConsumer<Boolean, String> messageConsumer) {
         AssertionsC.messageConsumer = messageConsumer;
@@ -23,8 +24,9 @@ public class AssertionsC implements ICommon {
     }
 
     private static <E, A> boolean addMessage(E expected, A actual, boolean isPositive, boolean mask, String message) {
-        messageConsumer.accept(isPositive, isPositive || message == null ? createMessage(expected, actual,
-                isPositive ^ mask) : message);
+        messageConsumer.accept(
+                isPositive,
+                isPositive || message == null ? createMessage(expected, actual, isPositive ^ mask) : message);
 
         return isPositive;
     }
@@ -82,10 +84,8 @@ public class AssertionsC implements ICommon {
 
         builder.append(_APOSTROPHE).append(actual).append(_APOSTROPHE);
 
-        if (equals)
-            builder.append(" EXPECTED");
-        else
-            builder.append(" NOT EXPECTED");
+        if (equals) builder.append(" EXPECTED");
+        else builder.append(" NOT EXPECTED");
 
         return builder.toString();
     }
@@ -95,14 +95,9 @@ public class AssertionsC implements ICommon {
 
         builder.append(_APOSTROPHE).append(expected).append(_APOSTROPHE);
 
-        if (equals)
-            builder.append(" EQUALS ");
-        else
-            builder.append(" NOT EQUALS ");
+        if (equals) builder.append(" EQUALS ");
+        else builder.append(" NOT EQUALS ");
 
         return builder.append(_APOSTROPHE).append(actual).append(_APOSTROPHE).toString();
-    }
-
-    private AssertionsC() {
     }
 }

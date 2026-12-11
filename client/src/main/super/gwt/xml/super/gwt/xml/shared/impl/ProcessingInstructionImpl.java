@@ -23,8 +23,7 @@ import org.w3c.dom.ProcessingInstruction;
 /**
  * This class implements the XML DOM ProcessingInstruction interface.
  */
-class ProcessingInstructionImpl extends NodeImpl implements
-        ProcessingInstruction {
+class ProcessingInstructionImpl extends NodeImpl implements ProcessingInstruction {
 
     protected ProcessingInstructionImpl(JavaScriptObject o) {
         super(o);

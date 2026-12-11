@@ -46,8 +46,7 @@ class ElementImpl extends NodeImpl implements Element, ICommon {
      * in XmlParserImpl.
      */
     public Attr getAttributeNode(String tagName) {
-        return (Attr) NodeImpl.build(XmlParserImpl.getAttributeNode(
-                this.getJsObject(), tagName));
+        return (Attr) NodeImpl.build(XmlParserImpl.getAttributeNode(this.getJsObject(), tagName));
     }
 
     /**
@@ -55,8 +54,7 @@ class ElementImpl extends NodeImpl implements Element, ICommon {
      * <code>getElementsByTagName</code> in XmlParserImpl.
      */
     public NodeList getElementsByTagName(String tagName) {
-        return new NodeListImpl(XmlParserImpl.getElementsByTagName(
-                this.getJsObject(), tagName));
+        return new NodeListImpl(XmlParserImpl.getElementsByTagName(this.getJsObject(), tagName));
     }
 
     /**

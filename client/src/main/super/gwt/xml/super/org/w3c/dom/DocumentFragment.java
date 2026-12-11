@@ -19,5 +19,4 @@ package org.w3c.dom;
  * A <code>DocumentFragment</code> is a basket into which one may place other
  * <code>Node</code> objects for future processing.
  */
-public interface DocumentFragment extends Node {
-}
+public interface DocumentFragment extends Node {}

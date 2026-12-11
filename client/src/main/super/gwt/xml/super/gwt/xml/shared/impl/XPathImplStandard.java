@@ -6,7 +6,7 @@ import com.google.gwt.core.client.JsArray;
 class XPathImplStandard extends XPathImpl {
     private static final JavaScriptObject resolver = getResolver();
 
-    private native static JavaScriptObject getResolver() /*-{
+    private static native JavaScriptObject getResolver() /*-{
 		return function resolver(prefix) {
 			var ns = {
 				'xsl' : 'http://www.w3.org/1999/XSL/Transform',

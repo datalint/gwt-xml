@@ -21,7 +21,6 @@ import org.w3c.dom.CDATASection;
 /**
  * This class implements the CDATASectionImpl interface.
  */
-
 class CDATASectionImpl extends TextImpl implements CDATASection {
     protected CDATASectionImpl(JavaScriptObject o) {
         super(o);

@@ -1,13 +1,12 @@
 package gwt.xml.server.impl;
 
 import gwt.xml.server.common.BaseKeyedPooledObjectFactory;
-import net.sf.saxon.xpath.XPathFactoryImpl;
-import org.apache.commons.pool2.impl.GenericKeyedObjectPool;
-import org.w3c.dom.Element;
-
 import javax.xml.namespace.QName;
 import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathFactory;
+import net.sf.saxon.xpath.XPathFactoryImpl;
+import org.apache.commons.pool2.impl.GenericKeyedObjectPool;
+import org.w3c.dom.Element;
 
 public class XPathImpl extends gwt.xml.shared.impl.XPathImpl {
     private static final GenericKeyedObjectPool<String, XPathExpression> XPATH_EXPRESSION_POOL =

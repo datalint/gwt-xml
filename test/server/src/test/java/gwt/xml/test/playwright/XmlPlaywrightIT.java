@@ -1,9 +1,9 @@
 package gwt.xml.test.playwright;
 
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
-
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class XmlPlaywrightIT {
@@ -18,7 +18,9 @@ class XmlPlaywrightIT {
     @BeforeAll
     void launchBrowser() {
         playwright = Playwright.create();
-        browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(3000));
+        browser = playwright
+                .chromium()
+                .launch(new BrowserType.LaunchOptions().setHeadless(false).setSlowMo(3000));
     }
 
     @AfterAll

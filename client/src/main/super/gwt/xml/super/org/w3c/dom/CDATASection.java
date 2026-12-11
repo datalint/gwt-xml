@@ -28,5 +28,4 @@ package org.w3c.dom;
  * It's true that 5
  * </pre>
  */
-public interface CDATASection extends Text {
-}
+public interface CDATASection extends Text {}

@@ -35,8 +35,7 @@ class TextImpl extends CharacterDataImpl implements Text {
      */
     public Text splitText(int offset) {
         try {
-            return (Text) NodeImpl.build(XmlParserImpl.splitText(this.getJsObject(),
-                    offset));
+            return (Text) NodeImpl.build(XmlParserImpl.splitText(this.getJsObject(), offset));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_MODIFICATION_ERR, e, this);
         }

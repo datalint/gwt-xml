@@ -25,15 +25,17 @@ public abstract class AbstractSetting implements ICommon {
 
     @Override
     public boolean equals(Object obj) {
-        if (super.equals(obj))
-            return true;
+        if (super.equals(obj)) return true;
 
         assert obj instanceof AbstractSetting;
 
         AbstractSetting other = (AbstractSetting) obj;
 
-        return xPath.equals(other.xPath) && xPathChild.equals(other.xPathChild) && nameSpace.equals(other.nameSpace)
-                && isMax == other.isMax && isNumber == other.isNumber;
+        return xPath.equals(other.xPath)
+                && xPathChild.equals(other.xPathChild)
+                && nameSpace.equals(other.nameSpace)
+                && isMax == other.isMax
+                && isNumber == other.isNumber;
     }
 
     @Override

@@ -1,14 +1,13 @@
 package gwt.xml.shared;
 
 import gwt.xml.shared.impl.XmlParserImpl;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 import org.w3c.dom.CDATASection;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.Text;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * This utility class is used for XML parsing. All operations in this class are
@@ -30,8 +29,7 @@ import java.util.function.Consumer;
 public class XmlParser {
     private static final XmlParserImpl impl = XmlParserImpl.getInstance();
 
-    private XmlParser() {
-    }
+    private XmlParser() {}
 
     /**
      * This method creates a new document.
@@ -63,8 +61,7 @@ public class XmlParser {
         try {
             return impl.parse(contents);
         } catch (Exception e) {
-            if (exceptionHandler != null)
-                exceptionHandler.accept(e);
+            if (exceptionHandler != null) exceptionHandler.accept(e);
 
             return null;
         }

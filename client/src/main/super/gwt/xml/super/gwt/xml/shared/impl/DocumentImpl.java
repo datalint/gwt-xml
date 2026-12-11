@@ -43,8 +43,7 @@ class DocumentImpl extends NodeImpl implements Document {
      */
     public CDATASection createCDATASection(String data) {
         try {
-            return (CDATASection) NodeImpl.build(XmlParserImpl.createCDATASection(
-                    this.getJsObject(), data));
+            return (CDATASection) NodeImpl.build(XmlParserImpl.createCDATASection(this.getJsObject(), data));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_CHARACTER_ERR, e, this);
         }
@@ -56,8 +55,7 @@ class DocumentImpl extends NodeImpl implements Document {
      */
     public Comment createComment(String data) {
         try {
-            return (Comment) NodeImpl.build(XmlParserImpl.createComment(
-                    this.getJsObject(), data));
+            return (Comment) NodeImpl.build(XmlParserImpl.createComment(this.getJsObject(), data));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_CHARACTER_ERR, e, this);
         }
@@ -81,8 +79,7 @@ class DocumentImpl extends NodeImpl implements Document {
      */
     public Element createElement(String tagName) {
         try {
-            return (Element) NodeImpl.build(XmlParserImpl.createElement(
-                    this.getJsObject(), tagName));
+            return (Element) NodeImpl.build(XmlParserImpl.createElement(this.getJsObject(), tagName));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_CHARACTER_ERR, e, this);
         }
@@ -92,11 +89,10 @@ class DocumentImpl extends NodeImpl implements Document {
      * This function delegates to the native method
      * <code>createProcessingInstruction</code> in XmlParserImpl.
      */
-    public ProcessingInstruction createProcessingInstruction(String target,
-                                                             String data) {
+    public ProcessingInstruction createProcessingInstruction(String target, String data) {
         try {
-            return (ProcessingInstruction) NodeImpl.build(XmlParserImpl.createProcessingInstruction(
-                    this.getJsObject(), target, data));
+            return (ProcessingInstruction)
+                    NodeImpl.build(XmlParserImpl.createProcessingInstruction(this.getJsObject(), target, data));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_CHARACTER_ERR, e, this);
         }
@@ -108,8 +104,7 @@ class DocumentImpl extends NodeImpl implements Document {
      */
     public Text createTextNode(String data) {
         try {
-            return (Text) NodeImpl.build(XmlParserImpl.createTextNode(
-                    this.getJsObject(), data));
+            return (Text) NodeImpl.build(XmlParserImpl.createTextNode(this.getJsObject(), data));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_CHARACTER_ERR, e, this);
         }
@@ -128,8 +123,7 @@ class DocumentImpl extends NodeImpl implements Document {
      * in XmlParserImpl.
      */
     public Element getElementById(String elementId) {
-        return (Element) NodeImpl.build(XmlParserImpl.getElementById(
-                this.getJsObject(), elementId));
+        return (Element) NodeImpl.build(XmlParserImpl.getElementById(this.getJsObject(), elementId));
     }
 
     /**
@@ -137,8 +131,7 @@ class DocumentImpl extends NodeImpl implements Document {
      * <code>getElementsByTagName</code> in XmlParserImpl.
      */
     public NodeList getElementsByTagName(String tagName) {
-        return new NodeListImpl(XmlParserImpl.getElementsByTagName(
-                this.getJsObject(), tagName));
+        return new NodeListImpl(XmlParserImpl.getElementsByTagName(this.getJsObject(), tagName));
     }
 
     /**
@@ -147,8 +140,8 @@ class DocumentImpl extends NodeImpl implements Document {
      */
     public Node importNode(Node importedNode, boolean deep) {
         try {
-            return NodeImpl.build(XmlParserImpl.importNode(this.getJsObject(),
-                    ((DOMItem) importedNode).getJsObject(), deep));
+            return NodeImpl.build(
+                    XmlParserImpl.importNode(this.getJsObject(), ((DOMItem) importedNode).getJsObject(), deep));
         } catch (JavaScriptException e) {
             throw new DOMNodeException(DOMException.INVALID_STATE_ERR, e, this);
         }

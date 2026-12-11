@@ -1,7 +1,6 @@
 package gwt.xml.shared.xml;
 
 import gwt.xml.shared.expression.IExpression;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;

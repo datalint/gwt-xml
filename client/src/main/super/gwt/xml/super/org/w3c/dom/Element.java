@@ -94,5 +94,4 @@ public interface Element extends Node {
      * @param value the new value this attribute is to have
      */
     void setAttribute(String name, String value);
-
 }

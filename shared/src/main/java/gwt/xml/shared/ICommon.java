@@ -1,14 +1,13 @@
 package gwt.xml.shared;
 
 import com.google.common.xml.XmlEscapers;
-import org.w3c.dom.Element;
-import org.w3c.dom.Node;
-import org.w3c.dom.NodeList;
-
 import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
 
 public interface ICommon {
     char _AMPERSAND = '&';
@@ -70,8 +69,7 @@ public interface ICommon {
     String WILDCARD = "*";
     String ZERO = "0";
 
-    ICommon instance = new ICommon() {
-    };
+    ICommon instance = new ICommon() {};
 
     static ICommon getInstance() {
         return instance;
@@ -126,8 +124,7 @@ public interface ICommon {
      */
     default String coalesce(Element element, String... attributeNames) {
         for (String attributeName : attributeNames) {
-            if (element.hasAttribute(attributeName))
-                return element.getAttribute(attributeName);
+            if (element.hasAttribute(attributeName)) return element.getAttribute(attributeName);
         }
 
         return null;
@@ -195,8 +192,7 @@ public interface ICommon {
     @SuppressWarnings("unchecked")
     default <T> T coalesce(T... values) {
         for (T value : values) {
-            if (value != null)
-                return value;
+            if (value != null) return value;
         }
 
         return null;
@@ -251,16 +247,14 @@ public interface ICommon {
 
         @Override
         public void add(int index, Node node) {
-            if (extraList == null)
-                extraList = new ArrayList<>();
+            if (extraList == null) extraList = new ArrayList<>();
 
             extraList.add(index - length, node);
         }
 
         @Override
         public Node get(int index) {
-            if (index < length)
-                return nodeList.item(index);
+            if (index < length) return nodeList.item(index);
 
             return extraList.get(index - length);
         }

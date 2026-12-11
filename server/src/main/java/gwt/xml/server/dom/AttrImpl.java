@@ -56,8 +56,7 @@ public class AttrImpl extends NodeImpl implements Attr {
     public void setNodeValue(String nodeValue) {
         value = nodeValue;
 
-        if (owner instanceof Element)
-            ((Element) owner).setAttribute(name, value);
+        if (owner instanceof Element) ((Element) owner).setAttribute(name, value);
     }
 
     @Override

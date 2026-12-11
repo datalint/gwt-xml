@@ -38,7 +38,8 @@ class XPathImplIE extends XPathImpl {
 
         xslt.importStyleSheet(XPathImplIEMessages.INSTANCE.xsl(xPath));
 
-        return parseFloat(xslt.transformToString((Element) XmlUtilImpl.getInstance().build(element)));
+        return parseFloat(
+                xslt.transformToString((Element) XmlUtilImpl.getInstance().build(element)));
     }
 
     protected native double parseFloat(String value) /*-{

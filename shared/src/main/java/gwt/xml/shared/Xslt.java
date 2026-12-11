@@ -40,8 +40,7 @@ public class Xslt {
     }
 
     private XSLTWrapper getWrapper() {
-        if (wrapper == null)
-            wrapper = new XSLTWrapper();
+        if (wrapper == null) wrapper = new XSLTWrapper();
 
         return wrapper;
     }
@@ -86,10 +85,8 @@ public class Xslt {
             }
 
             // Return the element to its original parent
-            if (refChild == null)
-                parent.appendChild(element);
-            else
-                parent.insertBefore(element, refChild);
+            if (refChild == null) parent.appendChild(element);
+            else parent.insertBefore(element, refChild);
         }
 
         private String transformToStringFE(Element element) {

@@ -1,13 +1,12 @@
 package gwt.xml.server.parser;
 
 import gwt.xml.shared.ParserOption;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
-
-import java.util.ArrayDeque;
-import java.util.Deque;
 
 public class DocumentSaxHandler extends DefaultHandler {
     protected final Document document;
@@ -38,10 +37,8 @@ public class DocumentSaxHandler extends DefaultHandler {
 
         appendTextNode(last);
 
-        if (last == null)
-            rootElement = element;
-        else
-            last.appendChild(element);
+        if (last == null) rootElement = element;
+        else last.appendChild(element);
 
         dequeElement.add(element);
     }

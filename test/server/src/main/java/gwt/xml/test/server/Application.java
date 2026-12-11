@@ -1,5 +1,7 @@
 package gwt.xml.test.server;
 
+import java.io.File;
+import java.util.Objects;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,9 +10,6 @@ import org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.stereotype.Component;
-
-import java.io.File;
-import java.util.Objects;
 
 @SpringBootApplication
 public class Application extends SpringBootServletInitializer {
@@ -28,17 +27,18 @@ public class Application extends SpringBootServletInitializer {
      * beneficial during development.
      */
     @Component
-    public static class EmbeddedServletContainerConfig implements WebServerFactoryCustomizer<TomcatServletWebServerFactory> {
+    public static class EmbeddedServletContainerConfig
+            implements WebServerFactoryCustomizer<TomcatServletWebServerFactory> {
         @Override
         public void customize(TomcatServletWebServerFactory factory) {
             /*
-             A document root configuration is necessary. Without it, the RemoteServiceServlet cannot resolve the
-             serializationPolicyFilePath on the embedded Spring Boot web server. As a result, the call to
-             servlet.getServletContext().getResourceAsStream(serializationPolicyFilePath) returns null. This limitation
-             means that only IsSerializable is viable for RPC serialization; java.io.Serializable will not work.
-             */
-            factory.setDocumentRoot(new File(Objects.requireNonNull(getClass().getResource("/")).getFile(),
-                    "public"));
+            A document root configuration is necessary. Without it, the RemoteServiceServlet cannot resolve the
+            serializationPolicyFilePath on the embedded Spring Boot web server. As a result, the call to
+            servlet.getServletContext().getResourceAsStream(serializationPolicyFilePath) returns null. This limitation
+            means that only IsSerializable is viable for RPC serialization; java.io.Serializable will not work.
+            */
+            factory.setDocumentRoot(
+                    new File(Objects.requireNonNull(getClass().getResource("/")).getFile(), "public"));
         }
     }
 }

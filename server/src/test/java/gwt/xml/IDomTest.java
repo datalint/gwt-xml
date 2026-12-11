@@ -1,11 +1,10 @@
 package gwt.xml;
 
-import org.w3c.dom.Node;
-
-import java.util.function.Supplier;
-
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.function.Supplier;
+import org.w3c.dom.Node;
 
 public interface IDomTest {
     default void assertTrueIsEqualNode(Node expected, Node actual) {

@@ -1,8 +1,7 @@
 package gwt.xml.shared.expression;
 
 public class Operator {
-    private Operator() {
-    }
+    private Operator() {}
 
     public static IExpression and(IExpression first, IExpression... expressions) {
         return new And(first, expressions);

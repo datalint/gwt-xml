@@ -13,8 +13,7 @@ public class UnaryExpression implements IExpression {
     }
 
     protected StringBuilder appendExpression(StringBuilder target) {
-        if (expression == null)
-            return target;
+        if (expression == null) return target;
 
         return expression.append(target);
     }

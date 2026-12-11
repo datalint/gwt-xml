@@ -1,42 +1,47 @@
 package gwt.xml.server;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import gwt.xml.IDomTest;
 import gwt.xml.server.parser.DocumentSerializer;
 import gwt.xml.shared.XPath;
 import gwt.xml.shared.XmlParser;
 import gwt.xml.shared.XmlUtil;
-import org.junit.jupiter.api.Test;
-import org.w3c.dom.*;
-import org.xml.sax.InputSource;
-
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-
-import static org.junit.jupiter.api.Assertions.*;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.junit.jupiter.api.Test;
+import org.w3c.dom.*;
+import org.xml.sax.InputSource;
 
 class XmlTest implements IDomTest {
     @Test
     void testAll() throws Exception {
         String xml = Files.readString(Paths.get("src/test/resources/test.xml"));
 
-        Document oldDocument = DocumentBuilderFactory.newDefaultInstance().newDocumentBuilder()
+        Document oldDocument = DocumentBuilderFactory.newDefaultInstance()
+                .newDocumentBuilder()
                 .parse(new InputSource(new StringReader(xml)));
         oldDocument.normalizeDocument();
         Document newDocument = XmlParser.parse(xml);
 
         assertEquals(newDocument.toString(), XmlUtil.serializeToString(newDocument));
 
-        assertEquals(DocumentSerializer.serialize(oldDocument).length(),
+        assertEquals(
+                DocumentSerializer.serialize(oldDocument).length(),
                 DocumentSerializer.serialize(newDocument).length());
-        assertEquals(DocumentSerializer.serialize(oldDocument).length(), newDocument.toString().length());
+        assertEquals(
+                DocumentSerializer.serialize(oldDocument).length(),
+                newDocument.toString().length());
 
         assertEquals(6, oldDocument.getElementsByTagName("*").getLength());
-        assertEquals(5, oldDocument.getDocumentElement().getElementsByTagName("*").getLength());
+        assertEquals(
+                5, oldDocument.getDocumentElement().getElementsByTagName("*").getLength());
         assertEquals(3, oldDocument.getElementsByTagName("two").getLength());
         assertEquals(6, newDocument.getElementsByTagName("*").getLength());
-        assertEquals(5, newDocument.getDocumentElement().getElementsByTagName("*").getLength());
+        assertEquals(
+                5, newDocument.getDocumentElement().getElementsByTagName("*").getLength());
         assertEquals(3, newDocument.getElementsByTagName("two").getLength());
 
         assertEquals(oldDocument.getDocumentElement(), XPath.evaluateNode(oldDocument, "."));
@@ -45,13 +50,19 @@ class XmlTest implements IDomTest {
         assertEquals(newDocument.getDocumentElement(), XPath.evaluateNode(newDocument, "//root"));
 
         assertEquals(3, XPath.evaluateNodes(oldDocument, "one/two").size());
-        assertEquals(XmlUtil.getFirstElementChild(oldDocument.getDocumentElement()),
-                XPath.evaluateNode(oldDocument, "one"));
-        assertEquals(3, XPath.evaluateNodes(XPath.<Element>evaluateNode(oldDocument, "one"), "two").size());
+        assertEquals(
+                XmlUtil.getFirstElementChild(oldDocument.getDocumentElement()), XPath.evaluateNode(oldDocument, "one"));
+        assertEquals(
+                3,
+                XPath.evaluateNodes(XPath.<Element>evaluateNode(oldDocument, "one"), "two")
+                        .size());
         assertEquals(3, XPath.evaluateNodes(newDocument, "one/two").size());
-        assertEquals(XmlUtil.getFirstElementChild(newDocument.getDocumentElement()),
-                XPath.evaluateNode(newDocument, "one"));
-        assertEquals(3, XPath.evaluateNodes(XPath.<Element>evaluateNode(newDocument, "one"), "two").size());
+        assertEquals(
+                XmlUtil.getFirstElementChild(newDocument.getDocumentElement()), XPath.evaluateNode(newDocument, "one"));
+        assertEquals(
+                3,
+                XPath.evaluateNodes(XPath.<Element>evaluateNode(newDocument, "one"), "two")
+                        .size());
 
         assertEquals("root", XPath.evaluateString(oldDocument, "@id"));
         assertEquals("root", XPath.evaluateString(newDocument, "@id"));
@@ -62,10 +73,16 @@ class XmlTest implements IDomTest {
         assertEquals(3.0, XPath.evaluateNumber(oldDocument, "count(//two)"), .0);
         assertEquals(3.0, XPath.evaluateNumber(newDocument, "count(//two)"), .0);
 
-        assertEquals(3, XPath.evaluatePosition(XPath.<Element>evaluateNode(oldDocument, "one"),
-                XPath.evaluateNode(oldDocument, "one/two[@id='two 3']")));
-        assertEquals(3, XPath.evaluatePosition(XPath.<Element>evaluateNode(newDocument, "one"),
-                XPath.evaluateNode(newDocument, "one/two[@id='two 3']")));
+        assertEquals(
+                3,
+                XPath.evaluatePosition(
+                        XPath.<Element>evaluateNode(oldDocument, "one"),
+                        XPath.evaluateNode(oldDocument, "one/two[@id='two 3']")));
+        assertEquals(
+                3,
+                XPath.evaluatePosition(
+                        XPath.<Element>evaluateNode(newDocument, "one"),
+                        XPath.evaluateNode(newDocument, "one/two[@id='two 3']")));
         assertEquals(2, XPath.evaluatePosition(oldDocument, "one/two", XPath.evaluateNode(oldDocument, "one/two[2]")));
         assertEquals(2, XPath.evaluatePosition(newDocument, "one/two", XPath.evaluateNode(newDocument, "one/two[2]")));
 
@@ -84,34 +101,43 @@ class XmlTest implements IDomTest {
         assertEquals(2, XPath.evaluateElements(oldDocument, "//two[@name]").size());
         assertEquals(2, XPath.evaluateElements(newDocument, "//two[@name]").size());
 
-        assertEquals(XPath.evaluateElementsMap(oldDocument, ".//two[@name]", "name").keySet(),
+        assertEquals(
+                XPath.evaluateElementsMap(oldDocument, ".//two[@name]", "name").keySet(),
                 XPath.evaluateElementsMap(newDocument, ".//two[@name]", "name").keySet());
 
-        assertEquals(XPath.evaluateListElementsMap(oldDocument, "//*", "name").keySet(),
+        assertEquals(
+                XPath.evaluateListElementsMap(oldDocument, "//*", "name").keySet(),
                 XPath.evaluateListElementsMap(newDocument, "//*", "name").keySet());
 
-        assertEquals(XPath.evaluateElement(oldDocument).getTagName(), XPath.evaluateElement(newDocument).getTagName());
+        assertEquals(
+                XPath.evaluateElement(oldDocument).getTagName(),
+                XPath.evaluateElement(newDocument).getTagName());
 
         assertEquals(XPath.evaluateNumber(oldDocument), XPath.evaluateNumber(newDocument));
 
         assertEquals(XPath.evaluateText(oldDocument), XPath.evaluateText(newDocument));
 
-        assertEquals(oldDocument.getDocumentElement().getTextContent(), newDocument.getDocumentElement().getTextContent());
+        assertEquals(
+                oldDocument.getDocumentElement().getTextContent(),
+                newDocument.getDocumentElement().getTextContent());
     }
 
     @Test
     void testDetermineLevel() {
-        Document document = XmlParser.parse("<root><a name='1_1'><a name='2_1'></a><a name='2_2'><a name='3_1'>" +
-                "</a></a><a name='2_3'></a></a><a name='1_2'></a><a name='1_3'></a></root>");
+        Document document = XmlParser.parse("<root><a name='1_1'><a name='2_1'></a><a name='2_2'><a name='3_1'>"
+                + "</a></a><a name='2_3'></a></a><a name='1_2'></a><a name='1_3'></a></root>");
 
         assertEquals(0, XmlUtil.determineLevel(document.getDocumentElement()));
-        assertEquals(2, XmlUtil.determineLevel(document.getDocumentElement().getFirstChild().getFirstChild()));
+        assertEquals(
+                2,
+                XmlUtil.determineLevel(
+                        document.getDocumentElement().getFirstChild().getFirstChild()));
     }
 
     @Test
     void testCompareDocumentPosition() {
-        Document document = XmlParser.parse("<root><a name='1_1'><a name='2_1'></a><a name='2_2'><a name='3_1'>" +
-                "</a></a><a name='2_3'></a></a><a name='1_2'></a><a name='1_3'></a></root>");
+        Document document = XmlParser.parse("<root><a name='1_1'><a name='2_1'></a><a name='2_2'><a name='3_1'>"
+                + "</a></a><a name='2_3'></a></a><a name='1_2'></a><a name='1_3'></a></root>");
 
         Element a1 = XPath.evaluateNode(document, "a[1]");
         Element a1_1 = XPath.evaluateNode(document, "a[1]/a[1]");
@@ -217,7 +243,6 @@ class XmlTest implements IDomTest {
         assertTrueIsEqualNode(document, documentTwo);
         assertTrueIsEqualNode(element, documentTwo.getDocumentElement());
 
-
         Text text = XPath.evaluateNode(span, "text()");
         Text textTwo = XPath.evaluateNode(spanTwo, "text()");
         assertTrueIsEqualNode(text, textTwo);
@@ -275,7 +300,8 @@ class XmlTest implements IDomTest {
         assertTrue(document1.isEqualNode(document2));
         assertFalse(document1.isEqualNode(document3));
 
-        assertEquals("<a id=\"a1\"><b name=\"b1\"><c name=\"c1\"/></b><b name=\"b1\"><c name=\"c1\"/></b></a>",
+        assertEquals(
+                "<a id=\"a1\"><b name=\"b1\"><c name=\"c1\"/></b><b name=\"b1\"><c name=\"c1\"/></b></a>",
                 document3.toString());
     }
 

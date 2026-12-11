@@ -82,8 +82,8 @@ class XmlParserImplIE6 extends XmlParserImpl {
 	}-*/;
 
     @Override
-    protected native JavaScriptObject importNodeImpl(JavaScriptObject o, JavaScriptObject importedNode,
-                                                     boolean deep) /*-{
+    protected native JavaScriptObject importNodeImpl(
+            JavaScriptObject o, JavaScriptObject importedNode, boolean deep) /*-{
 		// IE6 does not seem to need or want nodes to be imported
 		// as appends from different docs work perfectly
 		// and this method is not supplied until MSXML5.0

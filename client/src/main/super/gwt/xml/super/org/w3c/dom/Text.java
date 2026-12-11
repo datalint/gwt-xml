@@ -29,5 +29,4 @@ public interface Text extends CharacterData {
      * @return new <code>Text</code> node containing the data after <code>offset</code>
      */
     Text splitText(int offset);
-
 }

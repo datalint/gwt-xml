@@ -32,8 +32,7 @@ public class DOMNodeException extends DOMException {
         // This item must be initialized during construction, and Java does not
         // allow any statements before the super, so
         // toString must be evaluated twice
-        super(code, "Error during DOM manipulation of: "
-                + DOMParseException.summarize(item.toString()));
+        super(code, "Error during DOM manipulation of: " + DOMParseException.summarize(item.toString()));
         initCause(e);
         this.item = item;
     }
@@ -41,5 +40,4 @@ public class DOMNodeException extends DOMException {
     public DOMItem getItem() {
         return item;
     }
-
 }

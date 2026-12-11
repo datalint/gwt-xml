@@ -1,16 +1,15 @@
 package gwt.xml.server.dom;
 
 import gwt.xml.shared.ICommon;
-import org.w3c.dom.Attr;
-import org.w3c.dom.DOMException;
-import org.w3c.dom.NamedNodeMap;
-import org.w3c.dom.Node;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
+import org.w3c.dom.Attr;
+import org.w3c.dom.DOMException;
+import org.w3c.dom.NamedNodeMap;
+import org.w3c.dom.Node;
 
 public class NamedNodeMapImpl implements NamedNodeMap, ICommon {
     private final ElementImpl owner;
@@ -96,8 +95,7 @@ public class NamedNodeMapImpl implements NamedNodeMap, ICommon {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
+        if (this == obj) return true;
 
         if (obj instanceof NamedNodeMap) {
             NamedNodeMap namedNodeMap = (NamedNodeMap) obj;

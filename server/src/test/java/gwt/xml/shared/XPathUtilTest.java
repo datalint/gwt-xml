@@ -1,11 +1,11 @@
 package gwt.xml.shared;
 
-import org.junit.jupiter.api.Test;
-import org.w3c.dom.Element;
-
 import static gwt.xml.shared.XPathUtil.getText;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+
+import org.junit.jupiter.api.Test;
+import org.w3c.dom.Element;
 
 public class XPathUtilTest {
     @Test

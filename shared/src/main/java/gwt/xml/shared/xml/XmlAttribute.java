@@ -13,7 +13,11 @@ public class XmlAttribute implements IExpression {
 
     @Override
     public StringBuilder append(StringBuilder target) {
-        return target.append(_SPACE).append(name).append(_EQUALS).append(_APOSTROPHE).append(escapedValue)
+        return target.append(_SPACE)
+                .append(name)
+                .append(_EQUALS)
+                .append(_APOSTROPHE)
+                .append(escapedValue)
                 .append(_APOSTROPHE);
     }
 }

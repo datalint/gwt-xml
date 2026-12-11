@@ -25,12 +25,10 @@ public class DocumentFragmentImpl extends ParentNode implements DocumentFragment
 
     @Override
     public String toString() {
-        if (children == null)
-            return EMPTY;
+        if (children == null) return EMPTY;
 
         StringBuilder sB = new StringBuilder();
-        for (Node child : children)
-            sB.append(child);
+        for (Node child : children) sB.append(child);
 
         return sB.toString();
     }

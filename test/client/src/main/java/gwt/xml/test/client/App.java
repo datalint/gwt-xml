@@ -1,5 +1,11 @@
 package gwt.xml.test.client;
 
+import static gwt.xml.client.AssertionsC.assertEquals;
+import static gwt.xml.client.AssertionsC.assertNotEquals;
+import static org.dominokit.domino.ui.utils.Domino.body;
+import static org.dominokit.domino.ui.utils.Domino.p;
+import static org.w3c.dom.Node.*;
+
 import com.google.gwt.core.client.EntryPoint;
 import gwt.xml.client.AssertionsC;
 import gwt.xml.shared.XPath;
@@ -11,19 +17,14 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.Text;
 
-import static gwt.xml.client.AssertionsC.assertEquals;
-import static gwt.xml.client.AssertionsC.assertNotEquals;
-import static org.dominokit.domino.ui.utils.Domino.body;
-import static org.dominokit.domino.ui.utils.Domino.p;
-import static org.w3c.dom.Node.*;
-
 public class App implements EntryPoint {
     public static final String error = "error";
 
     @Override
     public void onModuleLoad() {
-        AssertionsC.setMessageConsumer((isPositive, message) -> body().appendChild(p().css(isPositive ?
-                null : error).textContent(message).setColor((isPositive ? Color.GREEN : Color.RED).getName())));
+        AssertionsC.setMessageConsumer((isPositive, message) -> body().appendChild(p().css(isPositive ? null : error)
+                .textContent(message)
+                .setColor((isPositive ? Color.GREEN : Color.RED).getName())));
 
         CommonTestC.getInstance().testAfterAndBefore();
 
@@ -53,10 +54,9 @@ public class App implements EntryPoint {
         assertEquals("<b/>", b.toString());
         assertEquals(DOCUMENT_POSITION_FOLLOWING, a.compareDocumentPosition(b));
         assertEquals(DOCUMENT_POSITION_PRECEDING, b.compareDocumentPosition(a));
-        assertEquals(DOCUMENT_POSITION_PRECEDING | DOCUMENT_POSITION_CONTAINS,
-                (int) b.compareDocumentPosition(parse));
-        assertEquals(DOCUMENT_POSITION_FOLLOWING | DOCUMENT_POSITION_CONTAINED_BY,
-                (int) parse.compareDocumentPosition(parse.getDocumentElement()));
+        assertEquals(DOCUMENT_POSITION_PRECEDING | DOCUMENT_POSITION_CONTAINS, (int) b.compareDocumentPosition(parse));
+        assertEquals(DOCUMENT_POSITION_FOLLOWING | DOCUMENT_POSITION_CONTAINED_BY, (int)
+                parse.compareDocumentPosition(parse.getDocumentElement()));
     }
 
     private void testTextContent() {
@@ -135,7 +135,8 @@ public class App implements EntryPoint {
         assertEquals(document1, document2, Node::isEqualNode);
         assertNotEquals(document1, document3, Node::isEqualNode);
 
-        assertEquals("<a id=\"a1\"><b name=\"b1\"><c name=\"c1\"/></b><b name=\"b1\"><c name=\"c1\"/></b></a>",
+        assertEquals(
+                "<a id=\"a1\"><b name=\"b1\"><c name=\"c1\"/></b><b name=\"b1\"><c name=\"c1\"/></b></a>",
                 document3.toString());
     }
 }

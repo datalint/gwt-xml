@@ -1,20 +1,18 @@
 package gwt.xml.shared.impl;
 
-import org.w3c.dom.Document;
-
+import java.io.ByteArrayInputStream;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-import java.io.ByteArrayInputStream;
+import org.w3c.dom.Document;
 
 public class XmlParserImpl {
     public static final String className = XmlParserImpl.class.getName();
 
+    protected XmlParserImpl() {}
+
     public static XmlParserImpl getInstance() {
         return Lazy.instance;
-    }
-
-    protected XmlParserImpl() {
     }
 
     public Document createDocument() {
