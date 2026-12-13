@@ -1,17 +1,17 @@
 package gwt.xml.test.client;
 
+import static elemental2.dom.DomGlobal.document;
 import static gwt.xml.client.AssertionsC.assertEquals;
 import static gwt.xml.client.AssertionsC.assertNotEquals;
-import static org.dominokit.domino.ui.utils.Domino.body;
-import static org.dominokit.domino.ui.utils.Domino.p;
+import static jsinterop.base.Js.cast;
 import static org.w3c.dom.Node.*;
 
 import com.google.gwt.core.client.EntryPoint;
+import elemental2.dom.HTMLParagraphElement;
 import gwt.xml.client.AssertionsC;
 import gwt.xml.shared.XPath;
 import gwt.xml.shared.XmlParser;
 import gwt.xml.test.shared.XmlTestUtil;
-import org.dominokit.domino.ui.style.Color;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -22,9 +22,14 @@ public class App implements EntryPoint {
 
     @Override
     public void onModuleLoad() {
-        AssertionsC.setMessageConsumer((isPositive, message) -> body().appendChild(p().css(isPositive ? null : error)
-                .textContent(message)
-                .setColor((isPositive ? Color.GREEN : Color.RED).getName())));
+        AssertionsC.setMessageConsumer((isPositive, message) -> {
+            HTMLParagraphElement p = cast(document.createElement("p"));
+            if (!isPositive) p.classList.add(error);
+            p.textContent = message;
+            p.style.setProperty("color", isPositive ? "green" : "red");
+
+            document.body.appendChild(p);
+        });
 
         CommonTestC.getInstance().testAfterAndBefore();
 
